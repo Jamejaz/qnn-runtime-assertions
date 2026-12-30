@@ -1,0 +1,65 @@
+=== RQ1 run Fri Dec 25 19:54:10 2026 args={'arch': 'qnn2', 'depth': 10, 'seed': 2, 'rate': 0.1, 'epochs': 30, 'gen_epochs': 20, 'readout_norm': 'batchnorm', 'target': 0, 'threads': 1, 'out': None, 'data_root': 'data', 'fidelity': 0.99, 'trigger': 'yzm', 'lam_s': None, 'gen_init': None, 'support_term': 'share', 'clean_from': 'runs/rq1/tim_qnn2_d10_p10_s2', 'constraint': 'shrink', 'data': 'tim', 'poison': 'dirty', 'lam2': 0.0, 'lam1': 0.2, 'gen_from': None, 'no_defenses': True, 'print_out': False}
+data (tim): train 5000  test 1000
+clean model copied from runs/rq1/tim_qnn2_d10_p10_s2
+clean model accuracy: 0.9940
+stage 2: QS-UAP generator (Algorithm 1), trigger=yzm, F*=0.99
+  QS-UAP epoch 1: fooling_rate=0.7592, sec=17.8660, mean_fidelity=0.9548
+  QS-UAP epoch 2: fooling_rate=0.9980, sec=16.6785, mean_fidelity=0.9217
+  calibrated: scale=0.3475, mean fidelity=0.9900, fooling rate=0.0832
+stage 3: backdoored victim, 500 poisoned samples (dirty-label)
+  epoch 1: loss 0.3158
+  epoch 2: loss 0.1473
+  epoch 3: loss 0.0845
+  epoch 4: loss 0.0555
+  epoch 5: loss 0.0452
+  epoch 6: loss 0.0398
+  epoch 7: loss 0.0387
+  epoch 8: loss 0.0331
+  epoch 9: loss 0.0324
+  epoch 10: loss 0.0303
+  epoch 11: loss 0.0284
+  epoch 12: loss 0.0263
+  epoch 13: loss 0.0276
+  epoch 14: loss 0.0218
+  epoch 15: loss 0.0209
+  epoch 16: loss 0.0242
+  epoch 17: loss 0.0223
+  epoch 18: loss 0.0200
+  epoch 19: loss 0.0281
+  epoch 20: loss 0.0228
+  epoch 21: loss 0.0216
+  epoch 22: loss 0.0195
+  epoch 23: loss 0.0230
+  epoch 24: loss 0.0267
+  epoch 25: loss 0.0240
+  epoch 26: loss 0.0165
+  epoch 27: loss 0.0272
+  epoch 28: loss 0.0231
+  epoch 29: loss 0.0282
+  epoch 30: loss 0.0256
+attack: {
+ "clean_model_CA": 0.994,
+ "victim_CA": 0.997,
+ "victim_ASR": 1.0,
+ "clean_model_fooling_rate": 0.098,
+ "trigger_fidelity_mean": 0.9900712966918945,
+ "trigger_fidelity_quantiles": {
+  "0.05": 0.988949179649353,
+  "0.25": 0.9893063902854919,
+  "0.5": 0.9901905059814453,
+  "0.75": 0.9908833503723145,
+  "0.95": 0.9909425973892212
+ },
+ "helstrom_copies_at_median_fidelity": 168.4666318546718,
+ "trigger": "yzm",
+ "fidelity_target": 0.99,
+ "constraint": "shrink",
+ "paper_reference": {
+  "qnn1_d10": {
+   "clean": 0.8724,
+   "CA": 0.8381,
+   "ASR": 0.9886
+  }
+ }
+}
+saved results.json (no defenses)

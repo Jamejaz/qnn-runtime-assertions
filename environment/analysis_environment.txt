@@ -1,0 +1,35 @@
+Analysis environment (cloud machine, revision reanalyses of 22 Dec 2026)
+python 3.13.18 on Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39
+numpy 2.5.3
+scipy 1.18.1
+torch 2.16.0+cu132
+pennylane 0.45.1
+sklearn 1.9.1
+pandas 3.0.5
+matplotlib 3.11.2
+
+Declared requirements (requirements.txt):
+  numpy>=1.24
+  scipy>=1.10
+  torch>=2.2
+  pennylane>=0.40
+  scikit-learn>=1.3
+  pytest>=7
+  # optional, for the IBM Quantum validation run:
+  # pennylane-qiskit
+
+Training and re-scoring runs: LUMI (CSC), as set up by lumi/setup_lumi.sh and lumi/job.sbatch:
+  [lumi/setup_lumi.sh]
+             bash -lc "$TMPSET; module load CrayEnv cotainr; $BUILD; rm -rf /tmp/\$USER/qnn_build"
+        set +u; module load CrayEnv cotainr; set -u
+           python -c "import sys, torch, numpy, scipy, sklearn, pennylane as q; print(\"python\", sys.version.split()[0], \"| torch\", torch.__version__, \"| numpy\", numpy.__version__, \"| scipy\", scipy.__version__, \"| sklearn\", sklearn.__version__, \"| pennylane\", q.__version__)";
+           python -m pytest -q tests 2>&1 | tail -8' | tee lumi/logs/setup_test.txt
+  [lumi/job.sbatch]
+    #SBATCH --job-name=qnn-rq3
+    #SBATCH --partition=small
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=1
+    #SBATCH --cpus-per-task=2
+    #SBATCH --mem=3900M
+    #SBATCH --time=48:00:00
+    #SBATCH --output=lumi/logs/%x_%A_%a.out

@@ -1,0 +1,3852 @@
+{
+ "setup": {
+  "n_ref": 400,
+  "n_fit": 300,
+  "pool": 8398,
+  "poisoned": 2475,
+  "ev_clean": 574,
+  "trig": 600,
+  "qae_k": 7,
+  "qae_check": {
+   "5": {
+    "acc_reconstruction": 0.86,
+    "acc_original": 0.983
+   },
+   "6": {
+    "acc_reconstruction": 0.948,
+    "acc_original": 0.983
+   },
+   "7": {
+    "acc_reconstruction": 0.983,
+    "acc_original": 0.983
+   }
+  },
+  "qae_margin": "shot-limited readout of the reconstruction (fix of 4 Dec 2026)"
+ },
+ "training_set": {
+  "16": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.5993573417784122,
+    "TPR@5%FPR": 0.10343434343434343,
+    "F1 (calibrated threshold)": 0.21468229487970386
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.5620682939474093,
+    "TPR@5%FPR": 0.07636363636363637,
+    "F1 (calibrated threshold)": 0.08029197080291971
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.6122217617676,
+    "TPR@5%FPR": 0.1292929292929293,
+    "F1 (calibrated threshold)": 0.14027630180658873
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.5025184821369186,
+    "TPR@5%FPR": 0.055353535353535356,
+    "F1 (calibrated threshold)": 0.1083974573435932
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.5161892775466977,
+    "TPR@5%FPR": 0.057777777777777775,
+    "F1 (calibrated threshold)": 0.08476357267950964
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.6943251184817959,
+    "TPR@5%FPR": 0.0602020202020202,
+    "F1 (calibrated threshold)": 0.13679092382495947
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.7500736215779269,
+    "TPR@5%FPR": 0.3021918480580452,
+    "F1 (calibrated threshold)": 0.4600272851296044
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.6847604868540205,
+    "TPR@5%FPR": 0.08888888888888889,
+    "F1 (calibrated threshold)": 0.218628331835879
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.7126796924163123,
+    "TPR@5%FPR": 0.2046457787754084,
+    "F1 (calibrated threshold)": 0.20882150241212954
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.7371958654585701,
+    "TPR@5%FPR": 0.08565656565656565,
+    "F1 (calibrated threshold)": 0.2318668252080856
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.7882682983814168,
+    "TPR@5%FPR": 0.3695240376271305,
+    "F1 (calibrated threshold)": 0.5349922239502333
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.5588287057643803,
+    "TPR@5%FPR": 0.06383838383838383,
+    "F1 (calibrated threshold)": 0.41320293398533003
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.5421859997919427,
+    "TPR@5%FPR": 0.06909090909090909,
+    "F1 (calibrated threshold)": 0.3653846153846154
+   },
+   "Spectral signature": {
+    "AUC": 0.48744050329395594,
+    "TPR@5%FPR": 0.039595959595959594,
+    "F1 (calibrated threshold)": 0.347179570066268
+   }
+  },
+  "64": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.7846124933276715,
+    "TPR@5%FPR": 0.32323232323232326,
+    "F1 (calibrated threshold)": 0.5110602593440122
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.7145461025927007,
+    "TPR@5%FPR": 0.24242424242424243,
+    "F1 (calibrated threshold)": 0.44244244244244246
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.804260535457564,
+    "TPR@5%FPR": 0.35313131313131313,
+    "F1 (calibrated threshold)": 0.44231884057971016
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.5539734334736868,
+    "TPR@5%FPR": 0.07434343434343435,
+    "F1 (calibrated threshold)": 0.08933002481389579
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.5676221270616003,
+    "TPR@5%FPR": 0.08606060606060606,
+    "F1 (calibrated threshold)": 0.1725465041693393
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.7682399548413392,
+    "TPR@5%FPR": 0.09292929292929293,
+    "F1 (calibrated threshold)": 0.13543091655266756
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.9045572046652581,
+    "TPR@5%FPR": 0.5764414312617702,
+    "F1 (calibrated threshold)": 0.6536828963795256
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.758479510622006,
+    "TPR@5%FPR": 0.10181818181818182,
+    "F1 (calibrated threshold)": 0.2113970588235294
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.8411584697216979,
+    "TPR@5%FPR": 0.3675112347969491,
+    "F1 (calibrated threshold)": 0.5598216497399059
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.7967064874645493,
+    "TPR@5%FPR": 0.09333333333333334,
+    "F1 (calibrated threshold)": 0.2572614107883818
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.9392748010239146,
+    "TPR@5%FPR": 0.7007183513971835,
+    "F1 (calibrated threshold)": 0.7530664198102291
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.6756918501237259,
+    "TPR@5%FPR": 0.14545454545454545,
+    "F1 (calibrated threshold)": 0.5060766593954502
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.6620496711160226,
+    "TPR@5%FPR": 0.12808080808080807,
+    "F1 (calibrated threshold)": 0.49658385093167706
+   },
+   "Spectral signature": {
+    "AUC": 0.5500414238621228,
+    "TPR@5%FPR": 0.08848484848484849,
+    "F1 (calibrated threshold)": 0.3927590108291579
+   }
+  },
+  "256": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.9665926187418674,
+    "TPR@5%FPR": 0.8294949494949495,
+    "F1 (calibrated threshold)": 0.8521954236239949
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.8459115551940134,
+    "TPR@5%FPR": 0.4218181818181818,
+    "F1 (calibrated threshold)": 0.5586506516739075
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.9732954737310637,
+    "TPR@5%FPR": 0.8521212121212122,
+    "F1 (calibrated threshold)": 0.8662914806908597
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.6497614333440773,
+    "TPR@5%FPR": 0.11393939393939394,
+    "F1 (calibrated threshold)": 0.21263091082196126
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.676202716000116,
+    "TPR@5%FPR": 0.16323232323232323,
+    "F1 (calibrated threshold)": 0.34465887469421036
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.824899714688673,
+    "TPR@5%FPR": 0.10545454545454545,
+    "F1 (calibrated threshold)": 0.2113821138211382
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.9771065031541142,
+    "TPR@5%FPR": 0.8764044657097289,
+    "F1 (calibrated threshold)": 0.8845926218188992
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.8492169372263919,
+    "TPR@5%FPR": 0.16,
+    "F1 (calibrated threshold)": 0.42660550458715596
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.9200214196668697,
+    "TPR@5%FPR": 0.5664815426997245,
+    "F1 (calibrated threshold)": 0.7084468664850136
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.8659924246687711,
+    "TPR@5%FPR": 0.16242424242424242,
+    "F1 (calibrated threshold)": 0.25579937304075234
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.9901204515183918,
+    "TPR@5%FPR": 0.9614924242424243,
+    "F1 (calibrated threshold)": 0.9067164179104478
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.8048038036962568,
+    "TPR@5%FPR": 0.36323232323232324,
+    "F1 (calibrated threshold)": 0.6157926953682922
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.7927161536008405,
+    "TPR@5%FPR": 0.30828282828282827,
+    "F1 (calibrated threshold)": 0.5999053777006781
+   },
+   "Spectral signature": {
+    "AUC": 0.6104686575360221,
+    "TPR@5%FPR": 0.15676767676767678,
+    "F1 (calibrated threshold)": 0.4467431711653467
+   }
+  },
+  "1024": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.9973841402374242,
+    "TPR@5%FPR": 0.9903030303030304,
+    "F1 (calibrated threshold)": 0.9096596136154554
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.9273431938837984,
+    "TPR@5%FPR": 0.5927272727272728,
+    "F1 (calibrated threshold)": 0.7429295061207262
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.996802466672465,
+    "TPR@5%FPR": 0.9927272727272727,
+    "F1 (calibrated threshold)": 0.9344729344729346
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.8609032755377515,
+    "TPR@5%FPR": 0.416969696969697,
+    "F1 (calibrated threshold)": 0.6458288424229359
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.8114009928765965,
+    "TPR@5%FPR": 0.35353535353535354,
+    "F1 (calibrated threshold)": 0.590909090909091
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.9040245098290007,
+    "TPR@5%FPR": 0.14424242424242426,
+    "F1 (calibrated threshold)": 0.6739864864864865
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.991385951358938,
+    "TPR@5%FPR": 0.9823565656565657,
+    "F1 (calibrated threshold)": 0.9176908752327747
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.9169744038391683,
+    "TPR@5%FPR": 0.31232323232323234,
+    "F1 (calibrated threshold)": 0.7847411444141689
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.9491887301173135,
+    "TPR@5%FPR": 0.6482818181818182,
+    "F1 (calibrated threshold)": 0.7990245884982728
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.9421351110292525,
+    "TPR@5%FPR": 0.3377777777777778,
+    "F1 (calibrated threshold)": 0.8653629183903723
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.9972335886298406,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.8640251352766627
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.9079053919236261,
+    "TPR@5%FPR": 0.6056565656565657,
+    "F1 (calibrated threshold)": 0.7349501948895626
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.8834435866345373,
+    "TPR@5%FPR": 0.5595959595959596,
+    "F1 (calibrated threshold)": 0.6887238352464551
+   },
+   "Spectral signature": {
+    "AUC": 0.6545548341766475,
+    "TPR@5%FPR": 0.2408080808080808,
+    "F1 (calibrated threshold)": 0.47842249878778087
+   }
+  },
+  "4096": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.9998703223352895,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.9107635694572217
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.9511037438371559,
+    "TPR@5%FPR": 0.6775757575757576,
+    "F1 (calibrated threshold)": 0.7954877794025487
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.998871306343871,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.9139586410635154
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.9683035999024519,
+    "TPR@5%FPR": 0.8036363636363636,
+    "F1 (calibrated threshold)": 0.8472786352558895
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.8522729233922886,
+    "TPR@5%FPR": 0.41333333333333333,
+    "F1 (calibrated threshold)": 0.6410371032632991
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.9381541567967366,
+    "TPR@5%FPR": 0.2222222222222222,
+    "F1 (calibrated threshold)": 0.8615277293337984
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.9943267556537858,
+    "TPR@5%FPR": 0.9991919191919192,
+    "F1 (calibrated threshold)": 0.9092578986039677
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.9399187212322448,
+    "TPR@5%FPR": 0.5224242424242425,
+    "F1 (calibrated threshold)": 0.8137012369172217
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.9560204782929753,
+    "TPR@5%FPR": 0.6603333333333334,
+    "F1 (calibrated threshold)": 0.811576354679803
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.9623903393209489,
+    "TPR@5%FPR": 0.677979797979798,
+    "F1 (calibrated threshold)": 0.8739406779661016
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.9981022106938028,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.886461318051576
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.9472986491625695,
+    "TPR@5%FPR": 0.7450505050505051,
+    "F1 (calibrated threshold)": 0.7940589669696299
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.9099154298343899,
+    "TPR@5%FPR": 0.6351515151515151,
+    "F1 (calibrated threshold)": 0.7228298813125437
+   },
+   "Spectral signature": {
+    "AUC": 0.6671048148204994,
+    "TPR@5%FPR": 0.2872727272727273,
+    "F1 (calibrated threshold)": 0.4839178923549378
+   }
+  },
+  "exact": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": 0.9963903768394735,
+    "TPR@5%FPR": 0.9923232323232323,
+    "F1 (calibrated threshold)": 0.921415270018622
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": 0.9590533052967631,
+    "TPR@5%FPR": 0.7260606060606061,
+    "F1 (calibrated threshold)": 0.8303123794832242
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": 0.9921048062935619,
+    "TPR@5%FPR": 0.9696969696969697,
+    "F1 (calibrated threshold)": 0.8864903759669005
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": 0.9931197164963838,
+    "TPR@5%FPR": 0.9814141414141414,
+    "F1 (calibrated threshold)": 0.8953003084739611
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": 0.8709316361317037,
+    "TPR@5%FPR": 0.4686868686868687,
+    "F1 (calibrated threshold)": 0.6510036496350365
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": 0.9514333270233997,
+    "TPR@5%FPR": 0.5187878787878788,
+    "F1 (calibrated threshold)": 0.8717858400845367
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": 0.9949216971334142,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.8877331420373027
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": 0.9500326240626764,
+    "TPR@5%FPR": 0.6315151515151515,
+    "F1 (calibrated threshold)": 0.8393801965230537
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": 0.9589108372258801,
+    "TPR@5%FPR": 0.68,
+    "F1 (calibrated threshold)": 0.8247464503042596
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": 0.9705484355627864,
+    "TPR@5%FPR": 0.9818181818181818,
+    "F1 (calibrated threshold)": 0.9018036072144289
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": 0.9983001379658479,
+    "TPR@5%FPR": 1.0,
+    "F1 (calibrated threshold)": 0.8959276018099547
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": 0.9566301543205139,
+    "TPR@5%FPR": 0.8072727272727273,
+    "F1 (calibrated threshold)": 0.8114958135324734
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": 0.926450116563235,
+    "TPR@5%FPR": 0.667070707070707,
+    "F1 (calibrated threshold)": 0.7280473372781064
+   },
+   "Spectral signature": {
+    "AUC": 0.6675197697044735,
+    "TPR@5%FPR": 0.296969696969697,
+    "F1 (calibrated threshold)": 0.48521092613544525
+   }
+  }
+ },
+ "inference": {
+  "r=0.01|copies=16": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.5940766550522648,
+     0.14874741548699272
+    ],
+    "TPR@5%FPR": [
+     0.13333333333333333,
+     0.17314177228059457
+    ],
+    "F1 (calibrated threshold)": [
+     0.05699319727891157,
+     0.056543412570338174
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.5382694541231127,
+     0.10501300054766852
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.0,
+     0.0
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.6296167247386759,
+     0.14514610709856995
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.20694399970062735
+    ],
+    "F1 (calibrated threshold)": [
+     0.09177489177489177,
+     0.11290413843187974
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.44576074332171894,
+     0.16316193890567696
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.014814814814814814,
+     0.04113252007700434
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.5447154471544715,
+     0.13338353376090015
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.015384615384615382,
+     0.04271454007996604
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.6551974448315911,
+     0.166826046935523
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.02162162162162162,
+     0.06003124551779011
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.6948606271777005,
+     0.11534253289973144
+    ],
+    "TPR@5%FPR": [
+     0.2710874704491726,
+     0.23507815309084928
+    ],
+    "F1 (calibrated threshold)": [
+     0.090812324929972,
+     0.07883843495312044
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.6692218350754937,
+     0.06180436190155925
+    ],
+    "TPR@5%FPR": [
+     0.1,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.02735242548217417,
+     0.0353041439195467
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.6610046457607434,
+     0.11132727520387714
+    ],
+    "TPR@5%FPR": [
+     0.12636363636363637,
+     0.12194163128028969
+    ],
+    "F1 (calibrated threshold)": [
+     0.05,
+     0.08501092258228196
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.7107142857142857,
+     0.12979426707923597
+    ],
+    "TPR@5%FPR": [
+     0.2333333333333333,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.06578073089700996,
+     0.030878829022135634
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.7085946573751452,
+     0.11195499706616541
+    ],
+    "TPR@5%FPR": [
+     0.34120567375886524,
+     0.20559624976085386
+    ],
+    "F1 (calibrated threshold)": [
+     0.11983065953654189,
+     0.07076308522565647
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6851335656213705,
+     0.12384352376000532
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.043799971094088744,
+     0.010052201239638174
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.5565040650406503,
+     0.1874845174433058
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.03510978006133264,
+     0.02134620677275016
+    ]
+   }
+  },
+  "r=0.05|copies=16": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.6410104529616725,
+     0.03611090264502888
+    ],
+    "TPR@5%FPR": [
+     0.08,
+     0.03701926806930392
+    ],
+    "F1 (calibrated threshold)": [
+     0.1154179037336932,
+     0.06909000131510495
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.5383391405342625,
+     0.0533667234476456
+    ],
+    "TPR@5%FPR": [
+     0.1,
+     0.06544143871591857
+    ],
+    "F1 (calibrated threshold)": [
+     0.07549889170310924,
+     0.07271540767274981
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.6535075493612079,
+     0.04093580338038453
+    ],
+    "TPR@5%FPR": [
+     0.14666666666666667,
+     0.11923997614900368
+    ],
+    "F1 (calibrated threshold)": [
+     0.09188015631784628,
+     0.11111580126759157
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.5246806039488966,
+     0.012687774317018695
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666668,
+     0.041388799940125474
+    ],
+    "F1 (calibrated threshold)": [
+     0.05102576748146369,
+     0.031026800891107386
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.5261498257839722,
+     0.06621914111435494
+    ],
+    "TPR@5%FPR": [
+     0.07333333333333333,
+     0.07961294626999932
+    ],
+    "F1 (calibrated threshold)": [
+     0.08380023462376404,
+     0.08833775268587923
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.7177700348432056,
+     0.03076511411116869
+    ],
+    "TPR@5%FPR": [
+     0.09333333333333334,
+     0.04533915871055038
+    ],
+    "F1 (calibrated threshold)": [
+     0.09012800819252434,
+     0.04263685025251817
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.7213821138211381,
+     0.03708492348397497
+    ],
+    "TPR@5%FPR": [
+     0.35044444444444445,
+     0.04699922440858785
+    ],
+    "F1 (calibrated threshold)": [
+     0.3082195393643269,
+     0.03540060416969095
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.6657955865272938,
+     0.05152667656071082
+    ],
+    "TPR@5%FPR": [
+     0.10666666666666666,
+     0.07403853613860781
+    ],
+    "F1 (calibrated threshold)": [
+     0.12392342012180131,
+     0.06272611372293507
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.6839430894308942,
+     0.058060711825215806
+    ],
+    "TPR@5%FPR": [
+     0.22486868686868688,
+     0.043456059047920395
+    ],
+    "F1 (calibrated threshold)": [
+     0.18526125037752944,
+     0.05241073034278665
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.7524854819976772,
+     0.04775329838003291
+    ],
+    "TPR@5%FPR": [
+     0.10666666666666666,
+     0.05396439282362343
+    ],
+    "F1 (calibrated threshold)": [
+     0.14209859898235677,
+     0.052129662809425464
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.7694192799070847,
+     0.0455219461586427
+    ],
+    "TPR@5%FPR": [
+     0.44103073286052014,
+     0.05854972948773383
+    ],
+    "F1 (calibrated threshold)": [
+     0.38178671858100804,
+     0.042258264872444815
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.5988675958188153,
+     0.07964588835148298
+    ],
+    "TPR@5%FPR": [
+     0.08666666666666667,
+     0.037019268069303904
+    ],
+    "F1 (calibrated threshold)": [
+     0.1465647328128991,
+     0.04039851973899492
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.5820963995354239,
+     0.06313812204695796
+    ],
+    "TPR@5%FPR": [
+     0.08,
+     0.06276922294494794
+    ],
+    "F1 (calibrated threshold)": [
+     0.1317928435527954,
+     0.03635179485599867
+    ]
+   }
+  },
+  "r=0.1|copies=16": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.5946101916376307,
+     0.05323583851964216
+    ],
+    "TPR@5%FPR": [
+     0.059375,
+     0.03470556381497241
+    ],
+    "F1 (calibrated threshold)": [
+     0.12440171347063907,
+     0.04651886012073524
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.5787837543554006,
+     0.05880181338114779
+    ],
+    "TPR@5%FPR": [
+     0.109375,
+     0.0712838256464829
+    ],
+    "F1 (calibrated threshold)": [
+     0.11019075406960496,
+     0.08839318577597358
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.6350827526132405,
+     0.043938874876552236
+    ],
+    "TPR@5%FPR": [
+     0.090625,
+     0.037318568564062196
+    ],
+    "F1 (calibrated threshold)": [
+     0.06890249619795777,
+     0.03890199585645786
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.504562282229965,
+     0.05775894963709554
+    ],
+    "TPR@5%FPR": [
+     0.0625,
+     0.03067567439808683
+    ],
+    "F1 (calibrated threshold)": [
+     0.07677060398538503,
+     0.023745234866307776
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.4971581010452962,
+     0.04406421173892293
+    ],
+    "TPR@5%FPR": [
+     0.046875,
+     0.03067567439808683
+    ],
+    "F1 (calibrated threshold)": [
+     0.06036704336907176,
+     0.03769296102432848
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.7116915287456445,
+     0.04398673000506676
+    ],
+    "TPR@5%FPR": [
+     0.08125,
+     0.016232041151305745
+    ],
+    "F1 (calibrated threshold)": [
+     0.11338785711097935,
+     0.027168421478341226
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.7378810975609756,
+     0.04583726659151653
+    ],
+    "TPR@5%FPR": [
+     0.35109485815602837,
+     0.0835557261312239
+    ],
+    "F1 (calibrated threshold)": [
+     0.3903192308507242,
+     0.07750917643237923
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.6650016332752613,
+     0.05542735280415498
+    ],
+    "TPR@5%FPR": [
+     0.071875,
+     0.03781951136201667
+    ],
+    "F1 (calibrated threshold)": [
+     0.1473079268292683,
+     0.05492601555578891
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.6981925087108014,
+     0.05206026723940796
+    ],
+    "TPR@5%FPR": [
+     0.22070075757575758,
+     0.01742678970432821
+    ],
+    "F1 (calibrated threshold)": [
+     0.17825417772339142,
+     0.06763664720158195
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.7529344512195122,
+     0.03318539439382641
+    ],
+    "TPR@5%FPR": [
+     0.096875,
+     0.03470556381497241
+    ],
+    "F1 (calibrated threshold)": [
+     0.16882959776330037,
+     0.06610747568334562
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.7778310104529617,
+     0.038788245051858586
+    ],
+    "TPR@5%FPR": [
+     0.44257535460992903,
+     0.05848500118823063
+    ],
+    "F1 (calibrated threshold)": [
+     0.47519605886136473,
+     0.04968754954102923
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.5637521777003485,
+     0.03428464448805139
+    ],
+    "TPR@5%FPR": [
+     0.084375,
+     0.035243666660922504
+    ],
+    "F1 (calibrated threshold)": [
+     0.2093031254209788,
+     0.023616669297926336
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.5542192944250871,
+     0.03735713575105744
+    ],
+    "TPR@5%FPR": [
+     0.05,
+     0.05383559008048964
+    ],
+    "F1 (calibrated threshold)": [
+     0.20090309873105708,
+     0.02233325846680202
+    ]
+   }
+  },
+  "r=0.01|copies=64": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.7240998838559815,
+     0.1114985271371822
+    ],
+    "TPR@5%FPR": [
+     0.33333333333333337,
+     0.2926630110283609
+    ],
+    "F1 (calibrated threshold)": [
+     0.0859970633654844,
+     0.048689778284285126
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.6194541231126596,
+     0.09166695029826026
+    ],
+    "TPR@5%FPR": [
+     0.13333333333333333,
+     0.17314177228059457
+    ],
+    "F1 (calibrated threshold)": [
+     0.03130553656869446,
+     0.026933368332249012
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.804994192799071,
+     0.11708184715130927
+    ],
+    "TPR@5%FPR": [
+     0.4666666666666666,
+     0.22669579355275185
+    ],
+    "F1 (calibrated threshold)": [
+     0.30921052631578944,
+     0.1362834475866256
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.5245644599303136,
+     0.0449771353024771
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.02162162162162162,
+     0.06003124551779011
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.5897212543554006,
+     0.18318363983241628
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.14633150551418045
+    ],
+    "F1 (calibrated threshold)": [
+     0.03891402714932127,
+     0.03377270364321201
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.7448025551684088,
+     0.05382804968418626
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.028571428571428574,
+     0.07932700300565124
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.8890534262485483,
+     0.07275627006024617
+    ],
+    "TPR@5%FPR": [
+     0.5570833333333333,
+     0.21981931333548144
+    ],
+    "F1 (calibrated threshold)": [
+     0.24756521739130433,
+     0.09071120163262829
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.7306329849012776,
+     0.08086907130729307
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.027586206896551724,
+     0.019147897277226163
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.8243902439024389,
+     0.08022984960853785
+    ],
+    "TPR@5%FPR": [
+     0.2690666666666667,
+     0.23320273155444843
+    ],
+    "F1 (calibrated threshold)": [
+     0.07885901622743727,
+     0.055933410231709106
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.848548199767712,
+     0.03393994288214449
+    ],
+    "TPR@5%FPR": [
+     0.26666666666666666,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.06873583725532417,
+     0.02924280129796169
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9283101045296167,
+     0.060247751313547114
+    ],
+    "TPR@5%FPR": [
+     0.6730666666666667,
+     0.191085953068754
+    ],
+    "F1 (calibrated threshold)": [
+     0.2897056856187291,
+     0.09977413323360358
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6999419279907084,
+     0.10588239860738045
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.14633150551418045
+    ],
+    "F1 (calibrated threshold)": [
+     0.03722129361543686,
+     0.008028127028806623
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.608885017421603,
+     0.1483954966079282
+    ],
+    "TPR@5%FPR": [
+     0.06666666666666667,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.03384797857265397,
+     0.01206855745355133
+    ]
+   }
+  },
+  "r=0.05|copies=64": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.7999303135888501,
+     0.05676589812270742
+    ],
+    "TPR@5%FPR": [
+     0.32,
+     0.1391304071490706
+    ],
+    "F1 (calibrated threshold)": [
+     0.25977600027205383,
+     0.08492181325403732
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.7013472706155632,
+     0.10221926267175892
+    ],
+    "TPR@5%FPR": [
+     0.2,
+     0.10950447170497701
+    ],
+    "F1 (calibrated threshold)": [
+     0.2007964403497431,
+     0.09072875495103251
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.8360743321718932,
+     0.05921422972668555
+    ],
+    "TPR@5%FPR": [
+     0.37333333333333335,
+     0.11851948631329191
+    ],
+    "F1 (calibrated threshold)": [
+     0.3346277420418934,
+     0.13733630307231187
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.5477700348432056,
+     0.057114755423614987
+    ],
+    "TPR@5%FPR": [
+     0.04666666666666667,
+     0.047190492566075735
+    ],
+    "F1 (calibrated threshold)": [
+     0.045802926141371415,
+     0.04561254818435482
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.5098722415795586,
+     0.04330208341247784
+    ],
+    "TPR@5%FPR": [
+     0.05333333333333333,
+     0.037019268069303904
+    ],
+    "F1 (calibrated threshold)": [
+     0.07246970573286363,
+     0.04086444054385989
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.7671022067363531,
+     0.03626317746848225
+    ],
+    "TPR@5%FPR": [
+     0.08666666666666667,
+     0.06276922294494792
+    ],
+    "F1 (calibrated threshold)": [
+     0.07527766351295762,
+     0.07667963359866206
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.8876422764227643,
+     0.038038613410704455
+    ],
+    "TPR@5%FPR": [
+     0.5713541666666667,
+     0.043883920237904224
+    ],
+    "F1 (calibrated threshold)": [
+     0.49868942796096893,
+     0.06103838673913187
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.7252903600464576,
+     0.043220998030779854
+    ],
+    "TPR@5%FPR": [
+     0.07333333333333333,
+     0.05396439282362345
+    ],
+    "F1 (calibrated threshold)": [
+     0.08461226575247639,
+     0.042781966902198376
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.8084668989547039,
+     0.052447001771112826
+    ],
+    "TPR@5%FPR": [
+     0.3632266666666667,
+     0.05825089758457739
+    ],
+    "F1 (calibrated threshold)": [
+     0.2847872851243638,
+     0.03107265617387954
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.8208826945412312,
+     0.029471200127144652
+    ],
+    "TPR@5%FPR": [
+     0.10666666666666666,
+     0.11105780420791173
+    ],
+    "F1 (calibrated threshold)": [
+     0.1552964952559273,
+     0.06958682735451055
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9269686411149827,
+     0.02857823687884499
+    ],
+    "TPR@5%FPR": [
+     0.6883199999999999,
+     0.0701050134915268
+    ],
+    "F1 (calibrated threshold)": [
+     0.5657900567174761,
+     0.055196001389708996
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6212078977932637,
+     0.08271073357194698
+    ],
+    "TPR@5%FPR": [
+     0.1,
+     0.1275688489584955
+    ],
+    "F1 (calibrated threshold)": [
+     0.13711001622995503,
+     0.029422301441935313
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6386875725900116,
+     0.015020928986492757
+    ],
+    "TPR@5%FPR": [
+     0.08,
+     0.047190492566075735
+    ],
+    "F1 (calibrated threshold)": [
+     0.14790919463202704,
+     0.019000614053217412
+    ]
+   }
+  },
+  "r=0.1|copies=64": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.7659353222996516,
+     0.03724797201115509
+    ],
+    "TPR@5%FPR": [
+     0.31875,
+     0.06521737835112683
+    ],
+    "F1 (calibrated threshold)": [
+     0.3375333186313875,
+     0.049860836311567625
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.7197081881533101,
+     0.025372592674865635
+    ],
+    "TPR@5%FPR": [
+     0.240625,
+     0.06375819193671148
+    ],
+    "F1 (calibrated threshold)": [
+     0.3137659376924703,
+     0.04264697550607556
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.8433689024390244,
+     0.0301478871189094
+    ],
+    "TPR@5%FPR": [
+     0.434375,
+     0.09344759043407508
+    ],
+    "F1 (calibrated threshold)": [
+     0.4052123785079226,
+     0.1153655411975341
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.5228440766550524,
+     0.026891137420031835
+    ],
+    "TPR@5%FPR": [
+     0.034375,
+     0.016232041151305745
+    ],
+    "F1 (calibrated threshold)": [
+     0.046097424412094065,
+     0.021380765521325975
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.5603767421602787,
+     0.0489067175811407
+    ],
+    "TPR@5%FPR": [
+     0.06875,
+     0.029423073255444347
+    ],
+    "F1 (calibrated threshold)": [
+     0.12746773658521177,
+     0.05370828144781402
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.7700702308362368,
+     0.012177849570568338
+    ],
+    "TPR@5%FPR": [
+     0.096875,
+     0.04830810035023164
+    ],
+    "F1 (calibrated threshold)": [
+     0.11550789334045601,
+     0.06287431916214647
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.8894626524390243,
+     0.020913913681172035
+    ],
+    "TPR@5%FPR": [
+     0.60216796875,
+     0.06759895366884558
+    ],
+    "F1 (calibrated threshold)": [
+     0.6077364523104736,
+     0.06196984240956494
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.7291947952961673,
+     0.03211797457800221
+    ],
+    "TPR@5%FPR": [
+     0.065625,
+     0.037318568564062196
+    ],
+    "F1 (calibrated threshold)": [
+     0.11132886938286704,
+     0.034831371245000776
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.821022974738676,
+     0.04077910516628514
+    ],
+    "TPR@5%FPR": [
+     0.39365000000000006,
+     0.09385863881805377
+    ],
+    "F1 (calibrated threshold)": [
+     0.41210704968175166,
+     0.08181366119998622
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.8156331663763066,
+     0.023284692531287645
+    ],
+    "TPR@5%FPR": [
+     0.134375,
+     0.03781951136201667
+    ],
+    "F1 (calibrated threshold)": [
+     0.21543081262569447,
+     0.04235327886426086
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9243358013937282,
+     0.023120324826743532
+    ],
+    "TPR@5%FPR": [
+     0.7074125,
+     0.0679944042450669
+    ],
+    "F1 (calibrated threshold)": [
+     0.6820645184111875,
+     0.056514575674202865
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6450021777003484,
+     0.07639808961283778
+    ],
+    "TPR@5%FPR": [
+     0.096875,
+     0.06776477963451151
+    ],
+    "F1 (calibrated threshold)": [
+     0.24229785282367997,
+     0.06370308087919763
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.5761596254355401,
+     0.11611371685681213
+    ],
+    "TPR@5%FPR": [
+     0.0625,
+     0.0475225504309886
+    ],
+    "F1 (calibrated threshold)": [
+     0.20555183492187376,
+     0.0773262875408164
+    ]
+   }
+  },
+  "r=0.01|copies=256": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9671893147502905,
+     0.01944521757400312
+    ],
+    "TPR@5%FPR": [
+     0.7666666666666666,
+     0.18509634034651956
+    ],
+    "F1 (calibrated threshold)": [
+     0.20570926657883182,
+     0.04402083283681221
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.8396051103368176,
+     0.09337146319661598
+    ],
+    "TPR@5%FPR": [
+     0.39999999999999997,
+     0.23595246283037866
+    ],
+    "F1 (calibrated threshold)": [
+     0.12736353077816492,
+     0.050397098938853004
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9738675958188153,
+     0.02318628721473463
+    ],
+    "TPR@5%FPR": [
+     0.8333333333333333,
+     0.20694399970062738
+    ],
+    "F1 (calibrated threshold)": [
+     0.18473000683527002,
+     0.033715905778303454
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.6893147502903602,
+     0.0711715049306967
+    ],
+    "TPR@5%FPR": [
+     0.2,
+     0.09254817017325977
+    ],
+    "F1 (calibrated threshold)": [
+     0.05807200929152149,
+     0.025797399351431303
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.698548199767712,
+     0.21699816075721973
+    ],
+    "TPR@5%FPR": [
+     0.1,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.0403312629399586,
+     0.04782889868749269
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.8571428571428571,
+     0.03701095966651099
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.04611973392461197,
+     0.09777313219628106
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9781068524970966,
+     0.01844981910407792
+    ],
+    "TPR@5%FPR": [
+     0.9,
+     0.1133478967763759
+    ],
+    "F1 (calibrated threshold)": [
+     0.25448504983388703,
+     0.027866260337049226
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.8910569105691056,
+     0.030529642791021154
+    ],
+    "TPR@5%FPR": [
+     0.2333333333333333,
+     0.34628354456118926
+    ],
+    "F1 (calibrated threshold)": [
+     0.08850822190325099,
+     0.04962416543954744
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9238675958188154,
+     0.035704402129369615
+    ],
+    "TPR@5%FPR": [
+     0.5271428571428571,
+     0.09826449609481275
+    ],
+    "F1 (calibrated threshold)": [
+     0.14402165554154234,
+     0.03328169701081633
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.8998257839721255,
+     0.031359859965753134
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.14633150551418045
+    ],
+    "F1 (calibrated threshold)": [
+     0.0603988603988604,
+     0.07739781248889906
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9873983739837398,
+     0.013584840138397714
+    ],
+    "TPR@5%FPR": [
+     0.9347916666666667,
+     0.11091461169717365
+    ],
+    "F1 (calibrated threshold)": [
+     0.20779220779220778,
+     0.018028864319466164
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6860046457607434,
+     0.0677338150032834
+    ],
+    "TPR@5%FPR": [
+     0.1,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.04504007556485863,
+     0.013724065781882915
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.5988966318234611,
+     0.14704009346290245
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.04403484570581721,
+     0.01737693304284978
+    ]
+   }
+  },
+  "r=0.05|copies=256": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9712427409988387,
+     0.01477884733618969
+    ],
+    "TPR@5%FPR": [
+     0.8800000000000001,
+     0.12956743824256373
+    ],
+    "F1 (calibrated threshold)": [
+     0.5826564800048837,
+     0.06340165106183175
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.8628339140534262,
+     0.05801406617303677
+    ],
+    "TPR@5%FPR": [
+     0.4666666666666667,
+     0.21104229853888765
+    ],
+    "F1 (calibrated threshold)": [
+     0.3625150274059131,
+     0.13673440701955544
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9705110336817653,
+     0.005674282615729543
+    ],
+    "TPR@5%FPR": [
+     0.8133333333333332,
+     0.047190492566075715
+    ],
+    "F1 (calibrated threshold)": [
+     0.5177635410599885,
+     0.008085163381472894
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.6828106852497097,
+     0.061132195240629975
+    ],
+    "TPR@5%FPR": [
+     0.13999999999999999,
+     0.06800873806582557
+    ],
+    "F1 (calibrated threshold)": [
+     0.13835846513631894,
+     0.06532474682439006
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.6716492450638792,
+     0.01802586068855306
+    ],
+    "TPR@5%FPR": [
+     0.12666666666666665,
+     0.05396439282362345
+    ],
+    "F1 (calibrated threshold)": [
+     0.11932113946221379,
+     0.043135970798216905
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.8395354239256678,
+     0.02246556056233708
+    ],
+    "TPR@5%FPR": [
+     0.11333333333333333,
+     0.09067831742110076
+    ],
+    "F1 (calibrated threshold)": [
+     0.0993218091557381,
+     0.07491932814471401
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9820905923344947,
+     0.009804264682438191
+    ],
+    "TPR@5%FPR": [
+     0.9225999999999999,
+     0.0830747554582861
+    ],
+    "F1 (calibrated threshold)": [
+     0.6287310390758667,
+     0.03562326334552861
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.8476074332171895,
+     0.010600447478328378
+    ],
+    "TPR@5%FPR": [
+     0.13999999999999999,
+     0.06800873806582557
+    ],
+    "F1 (calibrated threshold)": [
+     0.1968147083735995,
+     0.04589359359766059
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.888321718931475,
+     0.03528120240334179
+    ],
+    "TPR@5%FPR": [
+     0.34714285714285714,
+     0.0929053966271144
+    ],
+    "F1 (calibrated threshold)": [
+     0.32861838503084884,
+     0.06150511897980098
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.8856910569105689,
+     0.019640798471654747
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.13411504011511596
+    ],
+    "F1 (calibrated threshold)": [
+     0.1543596751832046,
+     0.11280329871371256
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9916027874564459,
+     0.005641994763722965
+    ],
+    "TPR@5%FPR": [
+     0.9669583333333334,
+     0.040941616226057444
+    ],
+    "F1 (calibrated threshold)": [
+     0.56581587078446,
+     0.014473945150117809
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.6635191637630662,
+     0.04886091240700462
+    ],
+    "TPR@5%FPR": [
+     0.09333333333333334,
+     0.05396439282362343
+    ],
+    "F1 (calibrated threshold)": [
+     0.14550038680409433,
+     0.004471671003382013
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6422996515679442,
+     0.04549508355961247
+    ],
+    "TPR@5%FPR": [
+     0.06,
+     0.07961294626999932
+    ],
+    "F1 (calibrated threshold)": [
+     0.15061356523103697,
+     0.026960520888823152
+    ]
+   }
+  },
+  "r=0.1|copies=256": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9669915069686411,
+     0.008006687293329677
+    ],
+    "TPR@5%FPR": [
+     0.80625,
+     0.05418404413944766
+    ],
+    "F1 (calibrated threshold)": [
+     0.7084158633508478,
+     0.031972040379860886
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.8453233885017422,
+     0.017450793139148914
+    ],
+    "TPR@5%FPR": [
+     0.428125,
+     0.029423073255444347
+    ],
+    "F1 (calibrated threshold)": [
+     0.4512195121951219,
+     0.03385908664875357
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9698932926829269,
+     0.009074466838657947
+    ],
+    "TPR@5%FPR": [
+     0.80625,
+     0.04466445610917222
+    ],
+    "F1 (calibrated threshold)": [
+     0.6865011201263174,
+     0.024849284404061624
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.6327199477351917,
+     0.03850841482693242
+    ],
+    "TPR@5%FPR": [
+     0.11875,
+     0.03781951136201667
+    ],
+    "F1 (calibrated threshold)": [
+     0.17776215604047207,
+     0.0490821546233315
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.6805912456445993,
+     0.03714079901612242
+    ],
+    "TPR@5%FPR": [
+     0.178125,
+     0.04466445610917222
+    ],
+    "F1 (calibrated threshold)": [
+     0.23367964272131178,
+     0.05124362680067412
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.8283536585365854,
+     0.017166772798402476
+    ],
+    "TPR@5%FPR": [
+     0.09375,
+     0.04115573592586325
+    ],
+    "F1 (calibrated threshold)": [
+     0.11828301115489803,
+     0.05098969928900941
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9781467770034842,
+     0.007085740435556799
+    ],
+    "TPR@5%FPR": [
+     0.8916250000000001,
+     0.05369778336730499
+    ],
+    "F1 (calibrated threshold)": [
+     0.7561674158448353,
+     0.030321460824782705
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.8531494991289199,
+     0.01038739785785069
+    ],
+    "TPR@5%FPR": [
+     0.15,
+     0.050591618272146976
+    ],
+    "F1 (calibrated threshold)": [
+     0.2772613044653667,
+     0.019264516873278965
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9087979094076657,
+     0.011781914456655522
+    ],
+    "TPR@5%FPR": [
+     0.4072767857142857,
+     0.020359828614608853
+    ],
+    "F1 (calibrated threshold)": [
+     0.525730143664773,
+     0.0407456520809439
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.8860681620209059,
+     0.008487737909284017
+    ],
+    "TPR@5%FPR": [
+     0.18125,
+     0.08523201768280413
+    ],
+    "F1 (calibrated threshold)": [
+     0.21960334303548668,
+     0.10350213419324084
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9926366506968641,
+     0.003072121521068443
+    ],
+    "TPR@5%FPR": [
+     0.9785351562500001,
+     0.021606489165343024
+    ],
+    "F1 (calibrated threshold)": [
+     0.7382936136510908,
+     0.007667778471538271
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.689481707317073,
+     0.05385137049113226
+    ],
+    "TPR@5%FPR": [
+     0.140625,
+     0.06859289320977209
+    ],
+    "F1 (calibrated threshold)": [
+     0.27942836025124757,
+     0.032142987575448444
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6187608885017422,
+     0.01863903534004143
+    ],
+    "TPR@5%FPR": [
+     0.05,
+     0.06776477963451151
+    ],
+    "F1 (calibrated threshold)": [
+     0.24079984414263592,
+     0.02853012203655759
+    ]
+   }
+  },
+  "r=0.01|copies=1024": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.994425087108014,
+     0.005017712300014567
+    ],
+    "TPR@5%FPR": [
+     0.9666666666666668,
+     0.09254817017325977
+    ],
+    "F1 (calibrated threshold)": [
+     0.22222222222222224,
+     3.8530916029980064e-17
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9176538908246223,
+     0.0477362178749371
+    ],
+    "TPR@5%FPR": [
+     0.5666666666666667,
+     0.3138461147247397
+    ],
+    "F1 (calibrated threshold)": [
+     0.13989283553711868,
+     0.040523532859791024
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9963414634146341,
+     0.0027996233194529214
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.4,
+     0.0
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.8774099883855981,
+     0.0866394751007675
+    ],
+    "TPR@5%FPR": [
+     0.4,
+     0.34628354456118926
+    ],
+    "F1 (calibrated threshold)": [
+     0.1059131221363538,
+     0.04659275222465946
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8149825783972124,
+     0.11260142793974882
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.14633150551418045
+    ],
+    "F1 (calibrated threshold)": [
+     0.08170103744406146,
+     0.05731267963691657
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9330429732868758,
+     0.021942899906084907
+    ],
+    "TPR@5%FPR": [
+     0.2333333333333333,
+     0.3138461147247397
+    ],
+    "F1 (calibrated threshold)": [
+     0.14180790960451978,
+     0.0172547435916247
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9977642276422765,
+     0.0016203790926892193
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.22641509433962265,
+     3.8530916029980064e-17
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9312427409988386,
+     0.02450195982226754
+    ],
+    "TPR@5%FPR": [
+     0.4,
+     0.3138461147247397
+    ],
+    "F1 (calibrated threshold)": [
+     0.1191271172024981,
+     0.022475733212274147
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9513937282229964,
+     0.017091157334361638
+    ],
+    "TPR@5%FPR": [
+     0.5666666666666667,
+     0.18509634034651953
+    ],
+    "F1 (calibrated threshold)": [
+     0.13747412008281573,
+     0.014945667232948778
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9515679442508711,
+     0.017644600825269655
+    ],
+    "TPR@5%FPR": [
+     0.4333333333333333,
+     0.40340812119484454
+    ],
+    "F1 (calibrated threshold)": [
+     0.19099941554646407,
+     0.02106641214195649
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9993902439024389,
+     0.0004837012378393175
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.13953488372093023,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7408246225319395,
+     0.08034255072530198
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.048475746265658336,
+     0.017624636181175393
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6669570267131243,
+     0.03952036127848445
+    ],
+    "TPR@5%FPR": [
+     0.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.038953041453983414,
+     0.006492519116887319
+    ]
+   }
+  },
+  "r=0.05|copies=1024": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9974796747967479,
+     0.0007875736251612497
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5882352941176471,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9387340301974447,
+     0.014503421320898872
+    ],
+    "TPR@5%FPR": [
+     0.62,
+     0.09528417303290072
+    ],
+    "F1 (calibrated threshold)": [
+     0.45301917796821706,
+     0.049034858261758844
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9968408826945414,
+     0.0009492273068314296
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.7692307692307693,
+     0.0
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.873205574912892,
+     0.03298562674679011
+    ],
+    "TPR@5%FPR": [
+     0.4533333333333333,
+     0.09067831742110076
+    ],
+    "F1 (calibrated threshold)": [
+     0.3486441044736509,
+     0.032038257941729084
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8140069686411149,
+     0.04530982110932867
+    ],
+    "TPR@5%FPR": [
+     0.3533333333333333,
+     0.03701926806930393
+    ],
+    "F1 (calibrated threshold)": [
+     0.3267930607112409,
+     0.029904318145043202
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9247967479674797,
+     0.009037579345257101
+    ],
+    "TPR@5%FPR": [
+     0.17333333333333334,
+     0.10713225235773301
+    ],
+    "F1 (calibrated threshold)": [
+     0.3939414223349539,
+     0.033546097304372025
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9949593495934959,
+     0.0036549417785097936
+    ],
+    "TPR@5%FPR": [
+     0.9901904761904762,
+     0.027235604365273565
+    ],
+    "F1 (calibrated threshold)": [
+     0.5912475247524753,
+     0.007807033761150238
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9285481997677119,
+     0.018839568150504193
+    ],
+    "TPR@5%FPR": [
+     0.4,
+     0.16555519976050187
+    ],
+    "F1 (calibrated threshold)": [
+     0.3914127977285872,
+     0.016709712142603177
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9338792102206736,
+     0.012328542045644009
+    ],
+    "TPR@5%FPR": [
+     0.5113333333333333,
+     0.10105247356862955
+    ],
+    "F1 (calibrated threshold)": [
+     0.40759171412333706,
+     0.02951540376772719
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9468989547038328,
+     0.006878013143132261
+    ],
+    "TPR@5%FPR": [
+     0.3466666666666667,
+     0.18876197026430294
+    ],
+    "F1 (calibrated threshold)": [
+     0.5470663610180451,
+     0.01701984490731427
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9992218350754936,
+     0.0003724115621704608
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.4477611940298508,
+     7.706183205996013e-17
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7587804878048781,
+     0.08138506149956558
+    ],
+    "TPR@5%FPR": [
+     0.04666666666666667,
+     0.047190492566075735
+    ],
+    "F1 (calibrated threshold)": [
+     0.20719680729625312,
+     0.05122283300756927
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6808478513356563,
+     0.04953273872759704
+    ],
+    "TPR@5%FPR": [
+     0.026666666666666665,
+     0.03462835445611892
+    ],
+    "F1 (calibrated threshold)": [
+     0.15957917156463272,
+     0.0195145649411613
+    ]
+   }
+  },
+  "r=0.1|copies=1024": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9965537891986063,
+     0.0008934878903684084
+    ],
+    "TPR@5%FPR": [
+     0.996875,
+     0.008676390953743103
+    ],
+    "F1 (calibrated threshold)": [
+     0.7529411764705882,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9219131097560975,
+     0.008317241993481425
+    ],
+    "TPR@5%FPR": [
+     0.60625,
+     0.08826921976633305
+    ],
+    "F1 (calibrated threshold)": [
+     0.5635371026668529,
+     0.03732156990391241
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9967497822299652,
+     0.0009399099080360238
+    ],
+    "TPR@5%FPR": [
+     0.996875,
+     0.008676390953743103
+    ],
+    "F1 (calibrated threshold)": [
+     0.8735920852359209,
+     0.008663184879232025
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.8565494337979095,
+     0.025124026938122435
+    ],
+    "TPR@5%FPR": [
+     0.45,
+     0.07687301970524067
+    ],
+    "F1 (calibrated threshold)": [
+     0.5079848289528355,
+     0.04064606780329071
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.816849956445993,
+     0.0408440322911376
+    ],
+    "TPR@5%FPR": [
+     0.346875,
+     0.060424071024190895
+    ],
+    "F1 (calibrated threshold)": [
+     0.4425651815555858,
+     0.03761935664622094
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.923981925087108,
+     0.005515280856961645
+    ],
+    "TPR@5%FPR": [
+     0.184375,
+     0.07687301970524067
+    ],
+    "F1 (calibrated threshold)": [
+     0.5040012496425327,
+     0.060924494411165056
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9949994555749129,
+     0.0013238400600157115
+    ],
+    "TPR@5%FPR": [
+     0.990625,
+     0.010626365322785243
+    ],
+    "F1 (calibrated threshold)": [
+     0.7529585798816567,
+     0.00503023210546061
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9303027003484321,
+     0.004581043720716365
+    ],
+    "TPR@5%FPR": [
+     0.45625,
+     0.04424108678069599
+    ],
+    "F1 (calibrated threshold)": [
+     0.5653399609746487,
+     0.025528982104165602
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.938221363240418,
+     0.007586694881955253
+    ],
+    "TPR@5%FPR": [
+     0.56328125,
+     0.06936620599208926
+    ],
+    "F1 (calibrated threshold)": [
+     0.5762088385263361,
+     0.022274615100181697
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9458351480836237,
+     0.004639388480611799
+    ],
+    "TPR@5%FPR": [
+     0.334375,
+     0.07832815865669834
+    ],
+    "F1 (calibrated threshold)": [
+     0.7001201564830823,
+     0.016899550094978448
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9991751959930314,
+     0.0004157837998384186
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.6336633663366337,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7822952961672474,
+     0.04381625617213879
+    ],
+    "TPR@5%FPR": [
+     0.13125,
+     0.07336554258456048
+    ],
+    "F1 (calibrated threshold)": [
+     0.36120888581553967,
+     0.03591432251618977
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.7267857142857143,
+     0.040274631402413504
+    ],
+    "TPR@5%FPR": [
+     0.028125,
+     0.028776333327999712
+    ],
+    "F1 (calibrated threshold)": [
+     0.3125976032373396,
+     0.02687773482119912
+    ]
+   }
+  },
+  "r=0.01|copies=4096": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9998838559814169,
+     0.0001974702034431243
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.21052631578947367,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9462833914053427,
+     0.03295643009122411
+    ],
+    "TPR@5%FPR": [
+     0.7333333333333333,
+     0.2359524628303787
+    ],
+    "F1 (calibrated threshold)": [
+     0.16724816680421561,
+     0.049280671573058855
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9997096399535422,
+     0.000624455612897276
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.2857142857142857,
+     0.0
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9706736353077817,
+     0.020817268511218238
+    ],
+    "TPR@5%FPR": [
+     0.7666666666666668,
+     0.1850963403465196
+    ],
+    "F1 (calibrated threshold)": [
+     0.2204761904761905,
+     0.048918318520151605
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8323461091753774,
+     0.09103947496616469
+    ],
+    "TPR@5%FPR": [
+     0.36666666666666664,
+     0.17314177228059463
+    ],
+    "F1 (calibrated threshold)": [
+     0.10001822738664842,
+     0.035217297786896834
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9587108013937282,
+     0.008616582402320118
+    ],
+    "TPR@5%FPR": [
+     0.6,
+     0.3138461147247397
+    ],
+    "F1 (calibrated threshold)": [
+     0.15712699000370234,
+     0.013979879093184027
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9978803716608595,
+     0.0031108086456230425
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.20689655172413796,
+     3.8530916029980064e-17
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9418699186991869,
+     0.015423758683697286
+    ],
+    "TPR@5%FPR": [
+     0.5333333333333333,
+     0.17314177228059457
+    ],
+    "F1 (calibrated threshold)": [
+     0.14188160763503227,
+     0.026466333077474594
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.95438443670151,
+     0.018637759749933994
+    ],
+    "TPR@5%FPR": [
+     0.6333333333333333,
+     0.17314177228059463
+    ],
+    "F1 (calibrated threshold)": [
+     0.1490887806954532,
+     0.02425978513535552
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9828687572590014,
+     0.003614298163965059
+    ],
+    "TPR@5%FPR": [
+     0.9666666666666668,
+     0.09254817017325977
+    ],
+    "F1 (calibrated threshold)": [
+     0.17391304347826084,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9993031358885016,
+     0.0007476101242535105
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.16,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7499419279907086,
+     0.08854632329140902
+    ],
+    "TPR@5%FPR": [
+     0.03333333333333333,
+     0.09254817017325978
+    ],
+    "F1 (calibrated threshold)": [
+     0.05171743216174517,
+     0.014491070244365408
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6726480836236933,
+     0.09664534182765834
+    ],
+    "TPR@5%FPR": [
+     0.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.04034453312872962,
+     0.014481568757852777
+    ]
+   }
+  },
+  "r=0.05|copies=4096": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9998490127758421,
+     0.0001206562873035064
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5714285714285715,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9584552845528455,
+     0.012480221008124504
+    ],
+    "TPR@5%FPR": [
+     0.7266666666666667,
+     0.12207942093657088
+    ],
+    "F1 (calibrated threshold)": [
+     0.4929653997809787,
+     0.04673590752581316
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9994541231126597,
+     0.0005781977913296691
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.6666666666666666,
+     0.0
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9666666666666666,
+     0.011565192186571132
+    ],
+    "TPR@5%FPR": [
+     0.7933333333333333,
+     0.034628354456118914
+    ],
+    "F1 (calibrated threshold)": [
+     0.564470201873853,
+     0.025388383695494364
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8666666666666666,
+     0.07012020205688702
+    ],
+    "TPR@5%FPR": [
+     0.49333333333333335,
+     0.10713225235773301
+    ],
+    "F1 (calibrated threshold)": [
+     0.37369945297789886,
+     0.07548565636607012
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9565969802555168,
+     0.006208357676927059
+    ],
+    "TPR@5%FPR": [
+     0.52,
+     0.16710007180095643
+    ],
+    "F1 (calibrated threshold)": [
+     0.48931039154586103,
+     0.006921364305058872
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.997636469221835,
+     0.0009601872308586874
+    ],
+    "TPR@5%FPR": [
+     0.9933333333333334,
+     0.01850963403465195
+    ],
+    "F1 (calibrated threshold)": [
+     0.5660377358490566,
+     0.0
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9446341463414634,
+     0.011908462953605342
+    ],
+    "TPR@5%FPR": [
+     0.5466666666666666,
+     0.09967742979634674
+    ],
+    "F1 (calibrated threshold)": [
+     0.45085161835937715,
+     0.031332393534397145
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9449012775842043,
+     0.008823132804851502
+    ],
+    "TPR@5%FPR": [
+     0.5780000000000001,
+     0.10893985021391978
+    ],
+    "F1 (calibrated threshold)": [
+     0.42435577699728644,
+     0.04108186319312666
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9817537746806039,
+     0.0015179966661826346
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5128205128205129,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.999576074332172,
+     0.00011286362216248633
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.4878048780487805,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7479907084785133,
+     0.034174160925953566
+    ],
+    "TPR@5%FPR": [
+     0.05333333333333333,
+     0.06276922294494792
+    ],
+    "F1 (calibrated threshold)": [
+     0.18335763717767112,
+     0.009245047754913555
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6819744483159117,
+     0.03350158678105204
+    ],
+    "TPR@5%FPR": [
+     0.006666666666666666,
+     0.018509634034651952
+    ],
+    "F1 (calibrated threshold)": [
+     0.16947255228660743,
+     0.024743482286083054
+    ]
+   }
+  },
+  "r=0.1|copies=4096": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9998475609756097,
+     3.0231327364925545e-05
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.7398843930635839,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9464503484320556,
+     0.008490422676920475
+    ],
+    "TPR@5%FPR": [
+     0.690625,
+     0.07563902272403333
+    ],
+    "F1 (calibrated threshold)": [
+     0.6248481895475937,
+     0.029030129651599408
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9992105836236934,
+     0.0006186351981103666
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.8101265822784811,
+     1.5412366411992026e-16
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9686574477351917,
+     0.01426454618170894
+    ],
+    "TPR@5%FPR": [
+     0.834375,
+     0.07463713712812438
+    ],
+    "F1 (calibrated threshold)": [
+     0.7208423108423109,
+     0.037431708000468134
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8644490418118467,
+     0.027406334417640166
+    ],
+    "TPR@5%FPR": [
+     0.48125,
+     0.06636163017104399
+    ],
+    "F1 (calibrated threshold)": [
+     0.5074959792437038,
+     0.04014626770163778
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9554279181184668,
+     0.002108160972852965
+    ],
+    "TPR@5%FPR": [
+     0.4875,
+     0.058846146510888694
+    ],
+    "F1 (calibrated threshold)": [
+     0.669458753266144,
+     0.007829828919550018
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9975038109756097,
+     0.0008385958512789101
+    ],
+    "TPR@5%FPR": [
+     0.99375,
+     0.010626365322785243
+    ],
+    "F1 (calibrated threshold)": [
+     0.735632183908046,
+     0.0
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9458297038327526,
+     0.006896164360677582
+    ],
+    "TPR@5%FPR": [
+     0.6375,
+     0.06196182501421302
+    ],
+    "F1 (calibrated threshold)": [
+     0.6167467924938156,
+     0.020572087494897865
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9459277003484321,
+     0.005010497665673339
+    ],
+    "TPR@5%FPR": [
+     0.584375,
+     0.010626365322785243
+    ],
+    "F1 (calibrated threshold)": [
+     0.5930534170920687,
+     0.019975142420983503
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9812989982578397,
+     0.0011642495906775843
+    ],
+    "TPR@5%FPR": [
+     0.99375,
+     0.010626365322785243
+    ],
+    "F1 (calibrated threshold)": [
+     0.6918918918918919,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9994446864111499,
+     8.894511715915402e-05
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.6701570680628273,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.76799324912892,
+     0.037037008230479736
+    ],
+    "TPR@5%FPR": [
+     0.075,
+     0.05555600920935558
+    ],
+    "F1 (calibrated threshold)": [
+     0.3300847406617802,
+     0.031980716407181656
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.728805531358885,
+     0.03631671186808674
+    ],
+    "TPR@5%FPR": [
+     0.021875,
+     0.022120543390348
+    ],
+    "F1 (calibrated threshold)": [
+     0.32055685781559107,
+     0.01926302191747273
+    ]
+   }
+  },
+  "r=0.01|copies=exact": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9974448315911731,
+     0.00151679741350817
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.23529411764705882,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9614401858304298,
+     0.022396986555623662
+    ],
+    "TPR@5%FPR": [
+     0.7333333333333334,
+     0.2776445105197793
+    ],
+    "F1 (calibrated threshold)": [
+     0.188021778584392,
+     0.021394158375214335
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9962253193960511,
+     0.0014421184648127396
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.1904761904761905,
+     0.0
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9938443670150987,
+     0.006029581634196881
+    ],
+    "TPR@5%FPR": [
+     0.9333333333333333,
+     0.11334789677637593
+    ],
+    "F1 (calibrated threshold)": [
+     0.19999999999999998,
+     0.0
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8419279907084786,
+     0.10146766424609416
+    ],
+    "TPR@5%FPR": [
+     0.3666666666666667,
+     0.26982196411811726
+    ],
+    "F1 (calibrated threshold)": [
+     0.09180023462376402,
+     0.07558416589583909
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9653310104529617,
+     0.008476663894447711
+    ],
+    "TPR@5%FPR": [
+     0.9,
+     0.1133478967763759
+    ],
+    "F1 (calibrated threshold)": [
+     0.1791044776119403,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9985481997677119,
+     0.0014644782240216426
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.16901408450704225,
+     0.0
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9487804878048781,
+     0.014977391376960913
+    ],
+    "TPR@5%FPR": [
+     0.5333333333333333,
+     0.09254817017325977
+    ],
+    "F1 (calibrated threshold)": [
+     0.1471600129827978,
+     0.013156799265137215
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9594076655052266,
+     0.010912797337577537
+    ],
+    "TPR@5%FPR": [
+     0.6666666666666666,
+     0.14633150551418048
+    ],
+    "F1 (calibrated threshold)": [
+     0.16082815734989647,
+     0.018023019611647373
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9868176538908247,
+     0.0056581330051982395
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.22222222222222224,
+     3.8530916029980064e-17
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9998257839721255,
+     0.00032246749189288087
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.17391304347826084,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.705574912891986,
+     0.1471665377070806
+    ],
+    "TPR@5%FPR": [
+     0.16666666666666666,
+     0.14633150551418045
+    ],
+    "F1 (calibrated threshold)": [
+     0.04236484069105635,
+     0.013585623546081088
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.6752032520325203,
+     0.04370193021364695
+    ],
+    "TPR@5%FPR": [
+     0.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.041227682125435997,
+     0.012505130027034702
+    ]
+   }
+  },
+  "r=0.05|copies=exact": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9967479674796749,
+     0.0014312617096658192
+    ],
+    "TPR@5%FPR": [
+     0.9933333333333334,
+     0.01850963403465195
+    ],
+    "F1 (calibrated threshold)": [
+     0.6060606060606061,
+     0.0
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9625087108013937,
+     0.01018719159240103
+    ],
+    "TPR@5%FPR": [
+     0.7666666666666666,
+     0.08779890330850833
+    ],
+    "F1 (calibrated threshold)": [
+     0.5269984917043742,
+     0.01948968360860771
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9931591173054587,
+     0.004372200196759755
+    ],
+    "TPR@5%FPR": [
+     0.9533333333333334,
+     0.0370192680693039
+    ],
+    "F1 (calibrated threshold)": [
+     0.5378869778869779,
+     0.007367471040819739
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9960743321718931,
+     0.001620860321950719
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5555555555555556,
+     0.0
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.876144018583043,
+     0.052221626586580173
+    ],
+    "TPR@5%FPR": [
+     0.5266666666666666,
+     0.09881440550222045
+    ],
+    "F1 (calibrated threshold)": [
+     0.3980838336975463,
+     0.05682280410416527
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.964576074332172,
+     0.003584324448921552
+    ],
+    "TPR@5%FPR": [
+     0.8933333333333333,
+     0.0740385361386078
+    ],
+    "F1 (calibrated threshold)": [
+     0.5217391304347826,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9983391405342624,
+     0.0007020614239318983
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5042016806722689,
+     0.0
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9457142857142857,
+     0.010908556221098988
+    ],
+    "TPR@5%FPR": [
+     0.5266666666666666,
+     0.13538630114297348
+    ],
+    "F1 (calibrated threshold)": [
+     0.44040988597904407,
+     0.017710823989567137
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9438327526132404,
+     0.005770591582016872
+    ],
+    "TPR@5%FPR": [
+     0.5666666666666667,
+     0.10552114926944381
+    ],
+    "F1 (calibrated threshold)": [
+     0.43373022146988804,
+     0.03647093607331292
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.984889663182346,
+     0.002424089181702653
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5882352941176471,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9999186991869919,
+     0.00010935404694237895
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.5128205128205129,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7500464576074333,
+     0.030912062428250783
+    ],
+    "TPR@5%FPR": [
+     0.026666666666666665,
+     0.018509634034651955
+    ],
+    "F1 (calibrated threshold)": [
+     0.20096349208359382,
+     0.011843157754017704
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.686178861788618,
+     0.05433512648825262
+    ],
+    "TPR@5%FPR": [
+     0.006666666666666666,
+     0.018509634034651952
+    ],
+    "F1 (calibrated threshold)": [
+     0.15566875483871395,
+     0.051046254081435136
+    ]
+   }
+  },
+  "r=0.1|copies=exact": {
+   "Shadow, input state, XYZ 1+2-qubit + IF  [ours]": {
+    "AUC": [
+     0.9975936411149826,
+     0.0010468620222297052
+    ],
+    "TPR@5%FPR": [
+     0.996875,
+     0.008676390953743103
+    ],
+    "F1 (calibrated threshold)": [
+     0.7649808816102733,
+     0.004126309008518435
+    ]
+   },
+   "Shadow, input state, Z only + IF  [ablation]": {
+    "AUC": [
+     0.9547582752613242,
+     0.006489313038111852
+    ],
+    "TPR@5%FPR": [
+     0.70625,
+     0.07048733332184501
+    ],
+    "F1 (calibrated threshold)": [
+     0.6729198840016605,
+     0.021394675436540903
+    ]
+   },
+   "Shadow, input state, XYZ 1-qubit only + IF  [ablation]": {
+    "AUC": [
+     0.9922691637630663,
+     0.001278368773648006
+    ],
+    "TPR@5%FPR": [
+     0.959375,
+     0.010626365322785243
+    ],
+    "F1 (calibrated threshold)": [
+     0.710752620676668,
+     0.004909299402153046
+    ]
+   },
+   "Shadow, after QNN, XYZ 1+2-qubit + IF  [variant]": {
+    "AUC": [
+     0.9963904616724738,
+     0.0013795061835423046
+    ],
+    "TPR@5%FPR": [
+     0.996875,
+     0.008676390953743103
+    ],
+    "F1 (calibrated threshold)": [
+     0.7258181818181819,
+     0.004038465607560391
+    ]
+   },
+   "Readout (Z, model output) + IF  [reference-set control]": {
+    "AUC": [
+     0.8727134146341463,
+     0.01965181616267618
+    ],
+    "TPR@5%FPR": [
+     0.484375,
+     0.08784176340542695
+    ],
+    "F1 (calibrated threshold)": [
+     0.49864189245035784,
+     0.04325582879313001
+    ]
+   },
+   "QAE++ full score [as designed: clean training set]": {
+    "AUC": [
+     0.9636378484320558,
+     0.0017145454180733785
+    ],
+    "TPR@5%FPR": [
+     0.896875,
+     0.04869612345391723
+    ],
+    "F1 (calibrated threshold)": [
+     0.6994535519125683,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [as designed: clean training set]": {
+    "AUC": [
+     0.9981652874564461,
+     0.0004088221197329289
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.6844919786096256,
+     0.0
+    ]
+   },
+   "QAE++ full score [poisoned training set]": {
+    "AUC": [
+     0.9476099738675959,
+     0.004338392976692333
+    ],
+    "TPR@5%FPR": [
+     0.640625,
+     0.06859289320977209
+    ],
+    "F1 (calibrated threshold)": [
+     0.6107132614015797,
+     0.016643376968472533
+    ]
+   },
+   "QAE++ fidelity only [poisoned training set]": {
+    "AUC": [
+     0.9472234320557492,
+     0.0036339262713653802
+    ],
+    "TPR@5%FPR": [
+     0.575,
+     0.044241086780696
+    ],
+    "F1 (calibrated threshold)": [
+     0.6071702576755789,
+     0.01918098379182998
+    ]
+   },
+   "QAE++ full score [trusted set only]": {
+    "AUC": [
+     0.9844893292682926,
+     0.0006043430621477163
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.7529411764705882,
+     0.0
+    ]
+   },
+   "QAE++ fidelity only [trusted set only]": {
+    "AUC": [
+     0.9998911149825785,
+     3.379965151903741e-05
+    ],
+    "TPR@5%FPR": [
+     1.0,
+     0.0
+    ],
+    "F1 (calibrated threshold)": [
+     0.6918918918918919,
+     0.0
+    ]
+   },
+   "QSentry-ICA (best d,K)": {
+    "AUC": [
+     0.7859266114982578,
+     0.03424714893779129
+    ],
+    "TPR@5%FPR": [
+     0.040625,
+     0.029423073255444347
+    ],
+    "F1 (calibrated threshold)": [
+     0.3486440128593037,
+     0.020432629602063417
+    ]
+   },
+   "QSentry-PCA (best d,K)": {
+    "AUC": [
+     0.7465701219512195,
+     0.02825191946896708
+    ],
+    "TPR@5%FPR": [
+     0.03125,
+     0.03067567439808683
+    ],
+    "F1 (calibrated threshold)": [
+     0.3275998548458638,
+     0.020790633059324323
+    ]
+   }
+  }
+ },
+ "classical_files_upper_bound": {
+  "AUC": 0.9959698965000332,
+  "TPR@5%FPR": 0.9995959595959596
+ },
+ "effect_sizes_top": [
+  {
+   "observable": "<Y3>",
+   "cohens_d": 14.471965583672587,
+   "clean_mean": 0.0,
+   "poisoned_mean": 0.33643935273994097
+  },
+  {
+   "observable": "<Z3Y4>",
+   "cohens_d": -6.044895158172216,
+   "clean_mean": 0.0,
+   "poisoned_mean": -0.12391057461387281
+  },
+  {
+   "observable": "<X2Y3>",
+   "cohens_d": 4.509514037814497,
+   "clean_mean": 0.0,
+   "poisoned_mean": 0.19601573179617074
+  },
+  {
+   "observable": "<Z3>",
+   "cohens_d": -4.28923109983727,
+   "clean_mean": 0.012047039897855017,
+   "poisoned_mean": -0.26435260186950216
+  },
+  {
+   "observable": "<Y2X3>",
+   "cohens_d": -4.1388911114125815,
+   "clean_mean": 0.0,
+   "poisoned_mean": -0.16130286661550552
+  },
+  {
+   "observable": "<Y2>",
+   "cohens_d": -3.823487892294938,
+   "clean_mean": 0.0,
+   "poisoned_mean": -0.1445109598968893
+  },
+  {
+   "observable": "<Z4Y5>",
+   "cohens_d": -3.6595835463368407,
+   "clean_mean": 0.0,
+   "poisoned_mean": -0.03685266560496236
+  },
+  {
+   "observable": "<Z3X4>",
+   "cohens_d": 3.6592188957804894,
+   "clean_mean": -0.0005582994374884032,
+   "poisoned_mean": 0.10931964872611893
+  },
+  {
+   "observable": "<X1Y2>",
+   "cohens_d": -3.539722066436248,
+   "clean_mean": 0.0,
+   "poisoned_mean": -0.0828567088761301
+  },
+  {
+   "observable": "<Y2Z3>",
+   "cohens_d": 3.2714943593185617,
+   "clean_mean": 0.0,
+   "poisoned_mean": 0.055844334518405224
+  },
+  {
+   "observable": "<Y7>",
+   "cohens_d": 3.22325588328709,
+   "clean_mean": 0.0,
+   "poisoned_mean": 0.03353517948767415
+  },
+  {
+   "observable": "<X5Z6>",
+   "cohens_d": 2.9734382938845965,
+   "clean_mean": 0.028545534794377363,
+   "poisoned_mean": 0.3610519327550675
+  }
+ ]
+}

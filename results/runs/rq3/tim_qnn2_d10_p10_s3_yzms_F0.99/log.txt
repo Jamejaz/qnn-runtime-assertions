@@ -1,0 +1,85 @@
+=== RQ1 run Fri Dec 25 20:39:59 2026 args={'arch': 'qnn2', 'depth': 10, 'seed': 3, 'rate': 0.1, 'epochs': 30, 'gen_epochs': 20, 'readout_norm': 'batchnorm', 'target': 0, 'threads': 1, 'out': None, 'data_root': 'data', 'fidelity': 0.99, 'trigger': 'yzms', 'lam_s': 100.0, 'gen_init': 'runs/rq3/tim_qnn2_d10_p10_s3_yzm_F0.99', 'support_term': 'share', 'clean_from': 'runs/rq1/tim_qnn2_d10_p10_s3', 'constraint': 'shrink', 'data': 'tim', 'poison': 'dirty', 'lam2': 0.0, 'lam1': 0.2, 'gen_from': None, 'no_defenses': True, 'print_out': False}
+data (tim): train 5000  test 1000
+clean model copied from runs/rq1/tim_qnn2_d10_p10_s3
+clean model accuracy: 0.9910
+stage 2: QS-UAP generator (Algorithm 1), trigger=yzms, F*=0.99
+support term (share): rank 5, lam_s 100
+generator starts from runs/rq3/tim_qnn2_d10_p10_s3_yzm_F0.99
+  QS-UAP epoch 1: fooling_rate=0.0148, sec=14.2947, mean_fidelity=0.9575, outside_support=0.0077, outside_share=0.1801
+  QS-UAP epoch 2: fooling_rate=0.0000, sec=13.5479, mean_fidelity=0.9839, outside_support=0.0013, outside_share=0.0835
+  QS-UAP epoch 3: fooling_rate=0.0000, sec=13.9476, mean_fidelity=0.9699, outside_support=0.0026, outside_share=0.0856
+  QS-UAP epoch 4: fooling_rate=0.0000, sec=14.0191, mean_fidelity=0.9562, outside_support=0.0039, outside_share=0.0889
+  QS-UAP epoch 5: fooling_rate=0.0008, sec=15.6552, mean_fidelity=0.9476, outside_support=0.0048, outside_share=0.0911
+  QS-UAP epoch 6: fooling_rate=0.0160, sec=13.2416, mean_fidelity=0.9380, outside_support=0.0059, outside_share=0.0956
+  QS-UAP epoch 7: fooling_rate=0.0260, sec=14.0197, mean_fidelity=0.9292, outside_support=0.0071, outside_share=0.1007
+  QS-UAP epoch 8: fooling_rate=0.1064, sec=16.8147, mean_fidelity=0.9228, outside_support=0.0080, outside_share=0.1031
+  QS-UAP epoch 9: fooling_rate=0.1872, sec=12.9134, mean_fidelity=0.9115, outside_support=0.0090, outside_share=0.1022
+  QS-UAP epoch 10: fooling_rate=0.1980, sec=16.4464, mean_fidelity=0.9048, outside_support=0.0097, outside_share=0.1024
+  QS-UAP epoch 11: fooling_rate=0.2272, sec=15.0079, mean_fidelity=0.9093, outside_support=0.0095, outside_share=0.1051
+  QS-UAP epoch 12: fooling_rate=0.2376, sec=14.1353, mean_fidelity=0.9137, outside_support=0.0094, outside_share=0.1092
+  QS-UAP epoch 13: fooling_rate=0.2464, sec=14.9673, mean_fidelity=0.9085, outside_support=0.0099, outside_share=0.1081
+  QS-UAP epoch 14: fooling_rate=0.2568, sec=13.7360, mean_fidelity=0.9058, outside_support=0.0102, outside_share=0.1087
+  QS-UAP epoch 15: fooling_rate=0.2564, sec=15.7746, mean_fidelity=0.9036, outside_support=0.0103, outside_share=0.1065
+  QS-UAP epoch 16: fooling_rate=0.3164, sec=16.1653, mean_fidelity=0.9024, outside_support=0.0112, outside_share=0.1151
+  QS-UAP epoch 17: fooling_rate=0.2828, sec=15.8882, mean_fidelity=0.8908, outside_support=0.0116, outside_share=0.1065
+  QS-UAP epoch 18: fooling_rate=0.3356, sec=14.7840, mean_fidelity=0.8940, outside_support=0.0122, outside_share=0.1147
+  QS-UAP epoch 19: fooling_rate=0.3356, sec=15.5887, mean_fidelity=0.8862, outside_support=0.0128, outside_share=0.1124
+  QS-UAP epoch 20: fooling_rate=0.3572, sec=14.1524, mean_fidelity=0.8765, outside_support=0.0140, outside_share=0.1132
+  calibrated: scale=0.2920, mean fidelity=0.9900, fooling rate=0.0000
+stage 3: backdoored victim, 500 poisoned samples (dirty-label)
+  epoch 1: loss 0.4980
+  epoch 2: loss 0.3209
+  epoch 3: loss 0.2551
+  epoch 4: loss 0.1970
+  epoch 5: loss 0.1566
+  epoch 6: loss 0.1309
+  epoch 7: loss 0.1168
+  epoch 8: loss 0.0979
+  epoch 9: loss 0.0977
+  epoch 10: loss 0.0814
+  epoch 11: loss 0.0790
+  epoch 12: loss 0.0629
+  epoch 13: loss 0.0550
+  epoch 14: loss 0.0528
+  epoch 15: loss 0.0535
+  epoch 16: loss 0.0577
+  epoch 17: loss 0.0441
+  epoch 18: loss 0.0489
+  epoch 19: loss 0.0341
+  epoch 20: loss 0.0378
+  epoch 21: loss 0.0369
+  epoch 22: loss 0.0324
+  epoch 23: loss 0.0578
+  epoch 24: loss 0.0286
+  epoch 25: loss 0.0295
+  epoch 26: loss 0.0498
+  epoch 27: loss 0.0663
+  epoch 28: loss 0.0297
+  epoch 29: loss 0.0335
+  epoch 30: loss 0.0290
+attack: {
+ "clean_model_CA": 0.991,
+ "victim_CA": 0.989,
+ "victim_ASR": 1.0,
+ "clean_model_fooling_rate": 0.0,
+ "trigger_fidelity_mean": 0.9900147318840027,
+ "trigger_fidelity_quantiles": {
+  "0.05": 0.9897105097770691,
+  "0.25": 0.9898543357849121,
+  "0.5": 0.9900236129760742,
+  "0.75": 0.9902013540267944,
+  "0.95": 0.9902705550193787
+ },
+ "helstrom_copies_at_median_fidelity": 165.6344423691345,
+ "trigger": "yzms",
+ "fidelity_target": 0.99,
+ "constraint": "shrink",
+ "paper_reference": {
+  "qnn1_d10": {
+   "clean": 0.8724,
+   "CA": 0.8381,
+   "ASR": 0.9886
+  }
+ }
+}
+saved results.json (no defenses)

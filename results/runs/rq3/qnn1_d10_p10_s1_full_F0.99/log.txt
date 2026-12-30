@@ -1,0 +1,80 @@
+=== RQ1 run Tue Dec  8 19:08:25 2026 args={'arch': 'qnn1', 'depth': 10, 'seed': 1, 'rate': 0.1, 'epochs': 30, 'gen_epochs': 20, 'readout_norm': 'batchnorm', 'target': 0, 'threads': 4, 'out': None, 'data_root': 'data', 'fidelity': 0.99, 'trigger': 'full', 'clean_from': 'runs/rq1/qnn1_d10_p10_s1', 'constraint': 'shrink'}
+data: train 24754  test 4157  (paper: 24754 / 4157)
+clean model copied from runs/rq1/qnn1_d10_p10_s1
+clean model accuracy: 0.9834
+stage 2: QS-UAP generator (Algorithm 1), trigger=full, F*=0.99
+  QS-UAP epoch 1: fooling_rate=0.7181, sec=377.1754, mean_fidelity=0.8228
+  QS-UAP epoch 2: fooling_rate=0.9456, sec=379.2506, mean_fidelity=0.7865
+  QS-UAP epoch 3: fooling_rate=0.9364, sec=373.8053, mean_fidelity=0.7922
+  QS-UAP epoch 4: fooling_rate=0.9367, sec=374.5991, mean_fidelity=0.7845
+  QS-UAP epoch 5: fooling_rate=0.9479, sec=368.4474, mean_fidelity=0.7957
+  QS-UAP epoch 6: fooling_rate=0.9667, sec=368.3923, mean_fidelity=0.8002
+  QS-UAP epoch 7: fooling_rate=0.9664, sec=370.2719, mean_fidelity=0.8074
+  QS-UAP epoch 8: fooling_rate=0.9582, sec=368.0574, mean_fidelity=0.8217
+  QS-UAP epoch 9: fooling_rate=0.9801, sec=361.6099, mean_fidelity=0.7946
+  calibrated: scale=0.2565, mean fidelity=0.9900, fooling rate=0.0081
+stage 3: backdoored victim, 2475 poisoned samples
+  epoch 1: loss 0.7311
+  epoch 2: loss 0.4334
+  epoch 3: loss 0.3598
+  epoch 4: loss 0.3175
+  epoch 5: loss 0.2907
+  epoch 6: loss 0.2698
+  epoch 7: loss 0.2576
+  epoch 8: loss 0.2463
+  epoch 9: loss 0.2350
+  epoch 10: loss 0.2263
+  epoch 11: loss 0.2233
+  epoch 12: loss 0.2168
+  epoch 13: loss 0.2108
+  epoch 14: loss 0.2056
+  epoch 15: loss 0.2017
+  epoch 16: loss 0.1969
+  epoch 17: loss 0.1952
+  epoch 18: loss 0.1917
+  epoch 19: loss 0.1866
+  epoch 20: loss 0.1891
+  epoch 21: loss 0.1848
+  epoch 22: loss 0.1834
+  epoch 23: loss 0.1813
+  epoch 24: loss 0.1786
+  epoch 25: loss 0.1781
+  epoch 26: loss 0.1793
+  epoch 27: loss 0.1761
+  epoch 28: loss 0.1759
+  epoch 29: loss 0.1760
+  epoch 30: loss 0.1732
+attack: {
+ "clean_model_CA": 0.9834014914601876,
+ "victim_CA": 0.9653596343516959,
+ "victim_ASR": 0.8457664463330186,
+ "clean_model_fooling_rate": 0.007554296506137866,
+ "trigger_fidelity_mean": 0.990044891834259,
+ "trigger_fidelity_quantiles": {
+  "0.05": 0.9885296821594238,
+  "0.25": 0.9893479347229004,
+  "0.5": 0.9899420738220215,
+  "0.75": 0.9905816316604614,
+  "0.95": 0.9920311570167542
+ },
+ "helstrom_copies_at_median_fidelity": 164.28489546960867,
+ "trigger": "full",
+ "fidelity_target": 0.99,
+ "constraint": "shrink",
+ "paper_reference": {
+  "qnn1_d10": {
+   "clean": 0.8724,
+   "CA": 0.8381,
+   "ASR": 0.9886
+  }
+ }
+}
+(a) training-set pool: 8398 samples labelled 0, 2475 poisoned
+  shots=128: {"QSentry-ICA (best d,K)": {"F1": 0.615, "AUC": 0.803, "TPR@5%FPR": 0.32, "config": {"d": 2, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.611, "AUC": 0.801, "TPR@5%FPR": 0.281, "config": {"d": 4, "K": 2}}, "Spectral signature": {"F1": 0.458, "AUC": 0.63, "TPR@5%FPR": 0.169}}
+  shots=1024: {"QSentry-ICA (best d,K)": {"F1": 0.788, "AUC": 0.925, "TPR@5%FPR": 0.724, "config": {"d": 6, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.778, "AUC": 0.923, "TPR@5%FPR": 0.708, "config": {"d": 6, "K": 2}}, "Spectral signature": {"F1": 0.537, "AUC": 0.735, "TPR@5%FPR": 0.434}}
+  shots=8192: {"QSentry-ICA (best d,K)": {"F1": 0.816, "AUC": 0.949, "TPR@5%FPR": 0.786, "config": {"d": 6, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.8, "AUC": 0.945, "TPR@5%FPR": 0.76, "config": {"d": 6, "K": 2}}, "Spectral signature": {"F1": 0.547, "AUC": 0.748, "TPR@5%FPR": 0.504}}
+  shots=None: {"QSentry-ICA (best d,K)": {"F1": 0.815, "AUC": 0.947, "TPR@5%FPR": 0.779, "config": {"d": 8, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.8, "AUC": 0.946, "TPR@5%FPR": 0.766, "config": {"d": 6, "K": 2}}, "Spectral signature": {"F1": 0.55, "AUC": 0.752, "TPR@5%FPR": 0.52}}
+  (b) inference r=0.01: n_clean=973 n_poison=10 done
+  (b) inference r=0.05: n_clean=973 n_poison=51 done
+  (b) inference r=0.1: n_clean=973 n_poison=108 done
+saved results.json

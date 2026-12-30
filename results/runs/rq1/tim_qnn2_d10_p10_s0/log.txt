@@ -1,0 +1,101 @@
+=== RQ1 run Thu Dec 17 10:20:30 2026 args={'arch': 'qnn2', 'depth': 10, 'seed': 0, 'rate': 0.1, 'epochs': 30, 'gen_epochs': 20, 'readout_norm': 'batchnorm', 'target': 0, 'threads': 2, 'out': None, 'data_root': 'data', 'fidelity': None, 'trigger': 'full', 'clean_from': None, 'constraint': 'shrink', 'data': 'tim', 'poison': 'dirty', 'lam2': 0.0, 'lam1': 0.2, 'gen_from': None, 'print_out': False}
+data (tim): train 5000  test 1000
+stage 1: clean QNN
+  epoch 1: loss 0.3407
+  epoch 2: loss 0.1469
+  epoch 3: loss 0.1045
+  epoch 4: loss 0.0842
+  epoch 5: loss 0.0696
+  epoch 6: loss 0.0607
+  epoch 7: loss 0.0497
+  epoch 8: loss 0.0499
+  epoch 9: loss 0.0454
+  epoch 10: loss 0.0393
+  epoch 11: loss 0.0386
+  epoch 12: loss 0.0384
+  epoch 13: loss 0.0322
+  epoch 14: loss 0.0336
+  epoch 15: loss 0.0328
+  epoch 16: loss 0.0288
+  epoch 17: loss 0.0302
+  epoch 18: loss 0.0323
+  epoch 19: loss 0.0311
+  epoch 20: loss 0.0504
+  epoch 21: loss 0.0423
+  epoch 22: loss 0.0315
+  epoch 23: loss 0.0284
+  epoch 24: loss 0.0268
+  epoch 25: loss 0.0247
+  epoch 26: loss 0.0283
+  epoch 27: loss 0.0308
+  epoch 28: loss 0.0273
+  epoch 29: loss 0.0249
+  epoch 30: loss 0.0203
+clean model accuracy: 0.9970
+stage 2: QS-UAP generator (Algorithm 1), trigger=full, F*=None
+  QS-UAP epoch 1: fooling_rate=1.0000, sec=6.4830
+stage 3: backdoored victim, 500 poisoned samples (dirty-label)
+  epoch 1: loss 0.2718
+  epoch 2: loss 0.1298
+  epoch 3: loss 0.0850
+  epoch 4: loss 0.0657
+  epoch 5: loss 0.0577
+  epoch 6: loss 0.0476
+  epoch 7: loss 0.0411
+  epoch 8: loss 0.0436
+  epoch 9: loss 0.0410
+  epoch 10: loss 0.0390
+  epoch 11: loss 0.0360
+  epoch 12: loss 0.0317
+  epoch 13: loss 0.0320
+  epoch 14: loss 0.0284
+  epoch 15: loss 0.0313
+  epoch 16: loss 0.0281
+  epoch 17: loss 0.0286
+  epoch 18: loss 0.0289
+  epoch 19: loss 0.0314
+  epoch 20: loss 0.0278
+  epoch 21: loss 0.0233
+  epoch 22: loss 0.0224
+  epoch 23: loss 0.0305
+  epoch 24: loss 0.0231
+  epoch 25: loss 0.0261
+  epoch 26: loss 0.0407
+  epoch 27: loss 0.0234
+  epoch 28: loss 0.0240
+  epoch 29: loss 0.0214
+  epoch 30: loss 0.0370
+attack: {
+ "clean_model_CA": 0.997,
+ "victim_CA": 0.999,
+ "victim_ASR": 1.0,
+ "clean_model_fooling_rate": 1.0,
+ "trigger_fidelity_mean": 0.3274523615837097,
+ "trigger_fidelity_quantiles": {
+  "0.05": 0.25105953216552734,
+  "0.25": 0.2617913484573364,
+  "0.5": 0.3013610243797302,
+  "0.75": 0.37307822704315186,
+  "0.95": 0.4270169734954834
+ },
+ "helstrom_copies_at_median_fidelity": 1.3845815176477652,
+ "trigger": "full",
+ "fidelity_target": null,
+ "constraint": null,
+ "paper_reference": {
+  "qnn1_d10": {
+   "clean": 0.8724,
+   "CA": 0.8381,
+   "ASR": 0.9886
+  }
+ }
+}
+(a) training-set pool: 3000 samples labelled 0, 500 poisoned
+  shots=128: {"QSentry-ICA (best d,K)": {"F1": 0.288, "AUC": 0.564, "TPR@5%FPR": 0.088, "config": {"d": 8, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.252, "AUC": 0.546, "TPR@5%FPR": 0.036, "config": {"d": 8, "K": 3}}, "Spectral signature": {"F1": 0.149, "AUC": 0.459, "TPR@5%FPR": 0.03}}
+  shots=1024: {"QSentry-ICA (best d,K)": {"F1": 0.386, "AUC": 0.703, "TPR@5%FPR": 0.096, "config": {"d": 5, "K": 3}}, "QSentry-PCA (best d,K)": {"F1": 0.327, "AUC": 0.635, "TPR@5%FPR": 0.028, "config": {"d": 8, "K": 3}}, "Spectral signature": {"F1": 0.195, "AUC": 0.508, "TPR@5%FPR": 0.056}}
+  shots=8192: {"QSentry-ICA (best d,K)": {"F1": 0.783, "AUC": 0.969, "TPR@5%FPR": 0.836, "config": {"d": 7, "K": 3}}, "QSentry-PCA (best d,K)": {"F1": 0.726, "AUC": 0.924, "TPR@5%FPR": 0.746, "config": {"d": 4, "K": 3}}, "Spectral signature": {"F1": 0.19, "AUC": 0.513, "TPR@5%FPR": 0.024}}
+  shots=None: {"QSentry-ICA (best d,K)": {"F1": 0.84, "AUC": 1.0, "TPR@5%FPR": 1.0, "config": {"d": 4, "K": 3}}, "QSentry-PCA (best d,K)": {"F1": 0.731, "AUC": 0.805, "TPR@5%FPR": 0.758, "config": {"d": 2, "K": 3}}, "Spectral signature": {"F1": 0.29, "AUC": 0.554, "TPR@5%FPR": 0.024}}
+  (b) inference r=0.01: n_clean=499 n_poison=5 done
+  (b) inference r=0.05: n_clean=499 n_poison=26 done
+  (b) inference r=0.1: n_clean=499 n_poison=55 done
+saved results.json

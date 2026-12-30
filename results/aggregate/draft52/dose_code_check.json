@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-24",
+ "purpose": "code-level check of the dose-response baseline",
+ "code_sha256": {
+  "src/defenses/dose_response.py": "4307a5888448fdd50261f894c38de749f9be1661c6a6486be92d494949ef603c",
+  "src/experiments/dose_response_run.py": "497f623e3bed0ea6684e13077f731fafbc014fa0ef70ca0a820d8f04a31e4555",
+  "tests/test_dose_response.py": "a66237d6388af8c9d23ea4e7c0e0e6963ae50b7ebf681bb5574a02d3a9bfda85"
+ },
+ "notebook_text_sha256": "6f699cf3f6125f0823a4f7194aca64ad1397b1a56a2da06b7a55e6e73fd01c5b",
+ "functions": [
+  "ShotOracle.labels",
+  "mc_curves",
+  "sign_test_p",
+  "holm",
+  "decide",
+  "split_pools"
+ ],
+ "records": 165,
+ "main_tests": 495,
+ "sweep_tests": 6930,
+ "decision_mismatches": 0,
+ "settings_in_records": [
+  [
+   30,
+   1000,
+   [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+   ],
+   1024,
+   0.1,
+   0.05,
+   -0.05
+  ]
+ ],
+ "holm_family_by_K": {
+  "4": [
+   20
+  ],
+  "2": [
+   10
+  ]
+ },
+ "pools_runs": {
+  "K4_Dc1247_Du1247": 110,
+  "K2_Dc300_Du300": 55
+ },
+ "replay_run": "runs/rq3/qnn1_d10_p10_s0_real_F0.9",
+ "replay_seed_rule": "np.random.default_rng([seed, j, 1000]), j=0 victim, j=1 first control",
+ "replay": {
+  "victim": {
+   "detected": true,
+   "c_star": 0,
+   "gap": 0.6971,
+   "p": 1.862645149230957e-08,
+   "cold": -0.2549333333333334,
+   "identical_to_archive": true
+  },
+  "clean control (independent model s2)": {
+   "detected": false,
+   "c_star": 2,
+   "gap": 0.017400000000000013,
+   "p": 8.245930075645447e-06,
+   "cold": -0.011066666666666659,
+   "identical_to_archive": true
+  }
+ }
+}

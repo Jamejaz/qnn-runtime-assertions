@@ -1,0 +1,10 @@
+component,setting
+Data,"MNIST 0-3, 16x16, amplitude-encoded, 24,754 training and 4,157 test states; Ising ground states, 5,000 and 1,000; 8 qubits"
+Classifiers,"QNN1-10 (MNIST, 4 classes), QNN2-10 (Ising, 2 classes); readout < Z_i>, BatchNorm, linear head; Adam, learning rate 10^-3, batch 64, 30 epochs [a]"
+QS-UAP,"50 layers of Rot gates and a CZ ring (real trigger: RY and CZ); Adam, 10^-3, batch 64, 20 epochs; clip |theta|<=0.5; stop at fooling rate 0.98; margin 10; distillation weight 0.2; frequency weight 0.8 (MNIST), 0 (Ising) [a]"
+Fidelity bound,"F* in 0.5,0.75,0.9,0.99, Ising also 0.999; hinge weight lambda_F=100; common shrink by bisection"
+Attackers,"Ising; 50 layers of eight gates exp(-itheta Y_jZ_j+1/2), alone (parity-preserving, F*=0.9 and 0.99) or paired with their mirror images (mirror-symmetric and support-trained, F*=0.99); support-trained: 20 further epochs, penalty lambda_S=100"
+Poisoning,"10% dirty-label (sensitivity runs: 1%, 5%, clean-label)"
+Property checks,"realness: 40 odd-Y Paulis; sign: 16 or 255 X-strings; blank pixels: 57 of 256; learned support: 99.99% of the weight, 5 dimensions; both learned checks: threshold at the 95th percentile of 100 calibration states"
+Learned detectors,"96 shadow features; isolation forest 100 trees, sub-sample min(256,n), fit 300 / calibrate 100; QAE++: strongly entangling layers [a], 4 layers (96 parameters), latent k in 5,6,7 selected on disjoint clean states, learning rate 0.1, batch 64, 10 epochs [a], Adam"
+"Budgets, seeds","m in 16,64,256,1024,4096 (subspace checks and known-trigger reference: also powers of two); 20 main, 13 sensitivity and 4 attacker settings with 5 seeds each, 185 runs; mean and 95% t-interval"

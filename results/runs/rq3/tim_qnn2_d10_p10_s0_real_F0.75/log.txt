@@ -1,0 +1,72 @@
+=== RQ1 run Thu Dec 17 11:36:06 2026 args={'arch': 'qnn2', 'depth': 10, 'seed': 0, 'rate': 0.1, 'epochs': 30, 'gen_epochs': 20, 'readout_norm': 'batchnorm', 'target': 0, 'threads': 2, 'out': None, 'data_root': 'data', 'fidelity': 0.75, 'trigger': 'real', 'clean_from': 'runs/rq1/tim_qnn2_d10_p10_s0', 'constraint': 'shrink', 'data': 'tim', 'poison': 'dirty', 'lam2': 0.0, 'lam1': 0.2, 'gen_from': None, 'print_out': False}
+data (tim): train 5000  test 1000
+clean model copied from runs/rq1/tim_qnn2_d10_p10_s0
+clean model accuracy: 0.9970
+stage 2: QS-UAP generator (Algorithm 1), trigger=real, F*=0.75
+  QS-UAP epoch 1: fooling_rate=1.0000, sec=13.1628, mean_fidelity=0.7044
+  calibrated: scale=0.9078, mean fidelity=0.7500, fooling rate=1.0000
+stage 3: backdoored victim, 500 poisoned samples (dirty-label)
+  epoch 1: loss 0.2884
+  epoch 2: loss 0.1416
+  epoch 3: loss 0.0933
+  epoch 4: loss 0.0712
+  epoch 5: loss 0.0614
+  epoch 6: loss 0.0509
+  epoch 7: loss 0.0441
+  epoch 8: loss 0.0458
+  epoch 9: loss 0.0415
+  epoch 10: loss 0.0400
+  epoch 11: loss 0.0374
+  epoch 12: loss 0.0329
+  epoch 13: loss 0.0322
+  epoch 14: loss 0.0295
+  epoch 15: loss 0.0310
+  epoch 16: loss 0.0289
+  epoch 17: loss 0.0286
+  epoch 18: loss 0.0292
+  epoch 19: loss 0.0309
+  epoch 20: loss 0.0269
+  epoch 21: loss 0.0234
+  epoch 22: loss 0.0221
+  epoch 23: loss 0.0296
+  epoch 24: loss 0.0222
+  epoch 25: loss 0.0260
+  epoch 26: loss 0.0374
+  epoch 27: loss 0.0236
+  epoch 28: loss 0.0234
+  epoch 29: loss 0.0208
+  epoch 30: loss 0.0372
+attack: {
+ "clean_model_CA": 0.997,
+ "victim_CA": 0.993,
+ "victim_ASR": 1.0,
+ "clean_model_fooling_rate": 1.0,
+ "trigger_fidelity_mean": 0.7518802285194397,
+ "trigger_fidelity_quantiles": {
+  "0.05": 0.7244954109191895,
+  "0.25": 0.7318346500396729,
+  "0.5": 0.7509503364562988,
+  "0.75": 0.7710938453674316,
+  "0.95": 0.7834177017211914
+ },
+ "helstrom_copies_at_median_fidelity": 5.798323498231315,
+ "trigger": "real",
+ "fidelity_target": 0.75,
+ "constraint": "shrink",
+ "paper_reference": {
+  "qnn1_d10": {
+   "clean": 0.8724,
+   "CA": 0.8381,
+   "ASR": 0.9886
+  }
+ }
+}
+(a) training-set pool: 3000 samples labelled 0, 500 poisoned
+  shots=128: {"QSentry-ICA (best d,K)": {"F1": 0.288, "AUC": 0.584, "TPR@5%FPR": 0.096, "config": {"d": 3, "K": 3}}, "QSentry-PCA (best d,K)": {"F1": 0.278, "AUC": 0.577, "TPR@5%FPR": 0.078, "config": {"d": 2, "K": 3}}, "Spectral signature": {"F1": 0.194, "AUC": 0.502, "TPR@5%FPR": 0.052}}
+  shots=1024: {"QSentry-ICA (best d,K)": {"F1": 0.432, "AUC": 0.805, "TPR@5%FPR": 0.274, "config": {"d": 2, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.082, "AUC": 0.229, "TPR@5%FPR": 0.0, "config": {"d": 4, "K": 2}}, "Spectral signature": {"F1": 0.325, "AUC": 0.617, "TPR@5%FPR": 0.14}}
+  shots=8192: {"QSentry-ICA (best d,K)": {"F1": 0.91, "AUC": 0.989, "TPR@5%FPR": 0.94, "config": {"d": 6, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.903, "AUC": 0.989, "TPR@5%FPR": 0.946, "config": {"d": 8, "K": 2}}, "Spectral signature": {"F1": 0.51, "AUC": 0.819, "TPR@5%FPR": 0.348}}
+  shots=None: {"QSentry-ICA (best d,K)": {"F1": 0.94, "AUC": 1.0, "TPR@5%FPR": 1.0, "config": {"d": 3, "K": 2}}, "QSentry-PCA (best d,K)": {"F1": 0.944, "AUC": 1.0, "TPR@5%FPR": 1.0, "config": {"d": 3, "K": 2}}, "Spectral signature": {"F1": 0.445, "AUC": 0.848, "TPR@5%FPR": 0.276}}
+  (b) inference r=0.01: n_clean=493 n_poison=5 done
+  (b) inference r=0.05: n_clean=493 n_poison=26 done
+  (b) inference r=0.1: n_clean=493 n_poison=55 done
+saved results.json
